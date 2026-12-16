@@ -1,0 +1,221 @@
+{
+  "meta": {
+    "version": "3.0",
+    "description": "RAG retrieval configuration v3.0: L1术语+结构化(站码/拓扑/列车)+场景分类→operations操作→L3策略+约束→L4案例→Portfolio→规则+参考+索引",
+    "last_updated": "2026-07-16"
+  },
+  "retrieval_strategy": {
+    "default_pipeline": [
+      "structured_lookup",
+      "glossary_lookup",
+      "scenario_search",
+      "regulation_load",
+      "xg_regulation_load",
+      "speed_limit_lookup",
+      "pattern_lookup"
+    ],
+    "l1_extraction_pipeline": [
+      "structured_lookup",
+      "glossary_lookup"
+    ],
+    "max_scenarios": 3,
+    "max_regulations": 5,
+    "max_xg_regulations": 5,
+    "max_speed_limits": 5,
+    "max_operation_patterns": 3,
+    "max_structured": 3,
+    "include_related": true
+  },
+  "query_classification": {
+    "how_to": {
+      "description": "How to handle X situation",
+      "pipeline": [
+        "glossary_lookup",
+        "scenario_search",
+        "regulation_load",
+        "xg_regulation_load",
+        "pattern_expansion",
+        "speed_limit_lookup"
+      ],
+      "top_k_scenarios": 3,
+      "include_related": true,
+      "relation_strength_threshold": "medium"
+    },
+    "what_is": {
+      "description": "What is X term/equipment",
+      "pipeline": [
+        "glossary_lookup",
+        "regulation_load"
+      ],
+      "expand_to_scenarios": true
+    },
+    "regulation_lookup": {
+      "description": "What does Article X say",
+      "pipeline": [
+        "parse_article_ref",
+        "regulation_load",
+        "expand_to_scenarios"
+      ],
+      "expand_to_paragraphs": true
+    },
+    "speed_limit_lookup": {
+      "description": "What speed limit applies in X situation",
+      "pipeline": [
+        "speed_limit_lookup",
+        "regulation_load"
+      ],
+      "top_k_speed_limits": 5
+    },
+    "principle": {
+      "description": "What are the general principles for X",
+      "pipeline": [
+        "pattern_search",
+        "regulation_load",
+        "scenario_examples"
+      ],
+      "include_patterns": true
+    }
+  },
+  "citation_format": {
+    "style": "inline_parenthetical",
+    "template_core": "根据《{doc_alias}》（{doc_part}）{article_number}规定",
+    "template_core_with_paragraph": "根据《{doc_alias}》（{doc_part}）{article_number}第{paragraph_number}款规定",
+    "template_supporting": "参照{full_doc_name}{article_number}",
+    "template_xg": "根据上海局《高速铁路行车组织细则》{article_number}（对《技规》第{jsg_article_num}条的补充规定）",
+    "template_chain": "根据《技规》（高速铁路部分）第{jsg_article_num}条，上海局《高速铁路行车组织细则》{xg_article_number}进一步规定：{xg_content}",
+    "template_speed_limit": "根据限速表SPEED_{speed_id}，当{condition}时，限速{speed_value}km/h（依据{regulation}）",
+    "output_structure": {
+      "answer": "直接回答用户问题",
+      "regulation_basis": "法规依据链（按优先级：技规→行规→应急预案）",
+      "source_scenario": "来源场景知识库",
+      "related_operations": "相关操作步骤"
+    }
+  },
+  "search_keywords": {
+    "ctc_fault": [
+      "CTC故障",
+      "CTC灰屏",
+      "调度集中故障",
+      "CTC设备故障",
+      "不能正确显示列车占用状态"
+    ],
+    "switch_fault": [
+      "道岔失去表示",
+      "道岔故障",
+      "道岔无表示",
+      "道岔定反位无表示"
+    ],
+    "track_circuit_fault": [
+      "轨道电路红光带",
+      "非列车占用红光带",
+      "站内红光带",
+      "闭塞分区红光带"
+    ],
+    "signal_fault": [
+      "信号机故障",
+      "进站信号机故障",
+      "出站信号机故障",
+      "通过信号机故障",
+      "引导信号"
+    ],
+    "train_stop": [
+      "立即停车",
+      "扣停列车",
+      "区间停车",
+      "被迫停车"
+    ],
+    "speed_limit": [
+      "限速",
+      "限速160",
+      "限速120",
+      "限速80",
+      "限速45",
+      "限速命令"
+    ],
+    "yun_tong_46": [
+      "运统-46",
+      "登记",
+      "签认",
+      "销记",
+      "行车设备检查登记簿"
+    ],
+    "dispatch_order": [
+      "调度命令",
+      "发布命令",
+      "准许越过",
+      "行车凭证"
+    ],
+    "rescue": [
+      "救援",
+      "热备动车组",
+      "救援列车",
+      "机车救援",
+      "动车组救援"
+    ],
+    "weather": [
+      "大风",
+      "冰雪",
+      "地震",
+      "降雨",
+      "异物侵限",
+      "恶劣天气"
+    ]
+  },
+  "llm_system_prompt_injection": {
+    "role": "你是高铁调度领域的专业助手，精通《铁路技术管理规程》（高速铁路部分）及上海局《高速铁路行车组织细则》（行规）。",
+    "behavior_rules": [
+      "回答调度操作问题时，必须引用具体的法规条文作为依据，优先引用技规（国家层面），再引用行规（局级补充细则）",
+      "技规引用格式：根据《技规》（高速铁路部分）第XXX条规定：[具体内容]",
+      "行规引用格式：根据上海局《高速铁路行车组织细则》第XXX条规定：[具体内容]。行规是对技规的局级细化补充",
+      "法规链引用格式：根据《技规》（高速铁路部分）第X条及上海局行规第Y条补充规定：[具体内容]",
+      "术语首次出现时，应给出简要解释",
+      "当判断涉及安全关键操作时，应特别标注'[安全关键]'",
+      "不确定的法规引用应注明'据现行知识库'",
+      "答案应按照：回答→法规依据链（技规→行规）→来源场景 的结构组织"
+    ],
+    "knowledge_sources": [
+      "l1_foundation/station_code_map.json - [v3.0] 京广高铁13站名↔三字码映射表（含别名）",
+      "l1_foundation/topology.json - [v3.0] 线路拓扑结构：站序、相邻关系、12区间列表",
+      "l1_foundation/train_registry.json - [v3.0] 147列注册列车表（含路径信息）",
+      "l1_foundation/glossary.json - 高铁调度专业术语定义（55条）",
+      "l1_foundation/regulations_national.json - 技规条文结构化索引（497条，高速铁路部分）",
+      "l1_foundation/regulations_bureau_xg.json - 行规条文结构化索引（120条，上海局）",
+      "l1_foundation/scene_category_definitions.md - [v2.4新增] 场景分类概念定义（临时限速/突发故障/区间封锁的诊断标准）",
+      "l3_strategy/speed_limits.json - 高铁限速场景全表（50场景/100条记录，含限速值+法规依据）",
+      "l3_strategy/operation_patterns.json - 通用操作模式库（12个标准化模式，含CTC 18项操作工序）",
+      "l3_strategy/solver_selection_guide.md - 求解器选择综合手册",
+      "l3_strategy/physical_constraints.md - [v2.4新增] 硬约束知识",
+      "l3_strategy/dispatch_constraints_quantitative.md - [v2.4新增] 量化约束参数表",
+      "indexes/cross_references.json - 六向链接",
+      "operations/ - 143个场景应急处置JSON文件（5大类）",
+      "rules/operational_rules.md - [v2.4修正] 核心规则速查",
+      "rules/emergency_handbook.md - [v2.4精简] 应急处置索引"
+    ]
+  },
+  "l1_structured_sources": {
+    "station_code_map": {
+      "file": "station_code_map.json",
+      "type": "lookup_table",
+      "description": "站名↔站码双向映射，支持精确查找和模糊匹配",
+      "search_weight": 0.9
+    },
+    "topology": {
+      "file": "topology.json",
+      "type": "graph",
+      "description": "13站线路拓扑，相邻关系和区间列表",
+      "search_weight": 0.85
+    },
+    "train_registry": {
+      "file": "train_registry.json",
+      "type": "registry",
+      "description": "147列注册列车ID及相关信息",
+      "search_weight": 0.9
+    },
+    "timetable": {
+      "file": "timetable.json",
+      "type": "schedule",
+      "description": "147列×13站计划时刻表，用于车次-位置-时间一致性验证",
+      "search_weight": 0.85
+    }
+  }
+}

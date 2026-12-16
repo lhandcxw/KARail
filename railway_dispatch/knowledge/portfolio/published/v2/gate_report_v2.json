@@ -1,0 +1,18 @@
+{
+  "schema_version": "gate_report_v2.0",
+  "generated_at": "2026-07-24T09:48:45.127201",
+  "gates": {
+    "P0": "PASS",
+    "P1": "PASS",
+    "P2": "PASS",
+    "P3": "PASS",
+    "P4": "PASS",
+    "P5": "PASS",
+    "P6": "PASS",
+    "P7": "PASS",
+    "P8": "PASS",
+    "P9": "PASS",
+    "P10": "PASS"
+  },
+  "top_level": "PASS"
+}

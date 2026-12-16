@@ -1,0 +1,3 @@
+# Optional MCP stdio boundary; verified separately in .tools/mcp-env (Python 3.10).
+# The product stage graph does not require importing this SDK.
+mcp==2.2.0

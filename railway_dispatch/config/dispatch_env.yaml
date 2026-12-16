@@ -1,0 +1,847 @@
+# 铁路调度环境配置文件
+# 列车调度复杂建模环境参数配置
+
+# ============================================
+# 核心调度约束参数
+# ============================================
+constraints:
+  # 追踪间隔时间（秒）
+  # 研究模型中共享区段同向列车的统一端点时距（秒）。
+  # 当前180秒不是本文件已核验的京广运营认证参数，适用性待确认。
+  headway_time: 180
+
+  # 最小停站时间（秒）
+  # 图定派生停站下限的研究标定基数；通过事件仍为0。
+  # solver.contract.dwell_lower按原停站时长、min_stop_ratio和冗余恢复比例计算。
+  # 不依据此默认值声称实际车站统一最小停站时分；显式逐车配置优先。
+  min_stop_time: 120
+
+  # 最小安全间隔（秒）
+  # 历史简化模型参数；不作为实际线路列控安全认证。
+  min_headway_time: 180
+
+  # 可恢复停站冗余的比例（0.0-1.0），不是停站时长直接保留比例。
+  # 下限 = 原停站时长 - int((原停站时长-理论研究下限)*此比例)。
+  # 理论下限由dwell_lower计算；参数来源仅为研究配置。
+  stop_time_redundancy_ratio: 0.8
+
+  # 可恢复运行冗余的比例（0.0-1.0），不是运行时长直接乘数。
+  # 下限 = 原运行时长 - int((原运行时长-int(原时长*min_section_time_ratio))*此比例)。
+  # 不是对全部列车物理最小运行时间的运营认证。
+  running_time_redundancy_ratio: 0.85
+
+  # 最小发车间隔（秒）
+  # 历史站端代理参数；当前ProblemSpec区段时距由headway/profile统一给出。
+  # 120秒的实际站场/进路适用性未核验，不由股道总数推断安全间隔。
+  min_departure_interval: 120
+
+  # 默认最小区间运行时间（秒）
+  # 当无法从时刻表计算时使用
+  default_min_section_time: 600  # 10分钟
+
+  # 默认停站时间（秒）
+  default_stop_time: 180  # 3分钟
+
+  # 准点率阈值（秒）
+  # 定义：列车最大延误小于此值视为准点
+  # 项目统计口径为300秒；不在此声称行业统一认证标准。
+  on_time_threshold_seconds: 300
+
+  # 最小停站时间计算系数
+  # 实际最小停站时间 = max(min_stop_time, original_duration * min_stop_ratio)
+  min_stop_ratio: 0.5
+
+  # 最小区间运行时间系数
+  # 用于计算最小区间运行时间 = standard_time * min_section_time_ratio
+  min_section_time_ratio: 0.9
+
+# ============================================
+# 求解器选择统一规则 (单一入口, 所有代码/Prompt从此读取)
+# ============================================
+# 核心原则: 封锁区内必须FCFS, 封锁区外可优化. 安全优先.
+solver_selection:
+  # ── P0 场景硬约束 (不可违背) ──
+  hard_constraints:
+    # 当前项目策略将区间封锁候选限制为FCFS，不等同于物理可行性证明。
+    blockade:
+      zone_internal: ["fcfs"]        # 封锁区内仅FCFS
+      zone_external: ["fcfs", "hierarchical"]  # 封锁区外可优化
+    # MIP容量上限 (超过此阈值排除MIP, 当前147列×13站下始终可行)
+    mip_max_trains: 150
+    mip_max_stations: 15
+    # 紧急判定阈值
+    emergency_delay_minutes: 60       # 延误超过此值视为紧急
+    emergency_affected_trains: 30     # 受影响列车超过此值视为紧急
+
+  # ── P1 场景分级策略 (受影响列车数 → 求解器策略) ──
+  scenario_strategies:
+    # 小场景: 受影响列车数上限
+    small:
+      max_affected_trains: 5
+    # 紧急场景: 安全基线 + 快速优化
+    emergency:
+      solvers: ["fcfs", "hierarchical"]
+
+  # ── P2 时间预算分层 (基于给定时间选择求解器数量) ──
+  time_tiers:
+    emergency:                         # <30s: 仅安全基线
+      max_seconds: 30
+      solvers: ["fcfs"]
+    fast:                              # 30-90s: 快速响应
+      max_seconds: 90
+      solvers: ["fcfs", "max-delay-first", "hierarchical"]
+    standard:                          # >90s: 完整优化
+      solvers: ["fcfs", "max-delay-first", "hierarchical", "mip"]
+
+# ============================================
+# 延误等级定义
+# ============================================
+delay_levels:
+  # 微延误：[0, 5) 分钟
+  micro:
+    min_minutes: 0
+    max_minutes: 5
+    name: "轻微延误"
+
+  # 小延误：[5, 30) 分钟
+  small:
+    min_minutes: 5
+    max_minutes: 30
+    name: "一般延误"
+
+  # 中等延误：[30, 100) 分钟
+  medium:
+    min_minutes: 30
+    max_minutes: 100
+    name: "较大延误"
+
+  # 大延误：[100, +∞) 分钟
+  large:
+    min_minutes: 100
+    max_minutes: 9999
+    name: "严重延误"
+
+# ============================================
+# 求解器配置
+# ============================================
+solver:
+  default: mip
+  # MIP求解器配置
+  mip:
+    # MIP求解器后端: "highs" | "cbc"
+    #   highs: HiGHS 开源高性能求解器 (推荐, 2-5x 速度提升, 多线程)
+    #   cbc:    PuLP 默认 CBC 求解器 (回退选项)
+    backend: "highs"
+
+    # HiGHS 线程数（仅 highs 后端生效）
+    #   0 = 自动（使用所有可用核心）; N = 使用 N 个线程
+    highs_threads: 0
+
+    # 求解时间限制（秒）
+    time_limit: 300
+
+    # 最优性间隙（0.0-1.0）
+    # 例如：0.01表示在最优解的1%范围内停止
+    optimality_gap: 0.01
+
+    # 求解时间限制的安全边界（秒）
+    # L2层传递的参数会被钳制在这个范围内
+    min_time_limit: 30
+    max_time_limit: 600
+
+    # 最优性间隙的安全边界
+    min_optimality_gap: 0.01
+    max_optimality_gap: 0.10
+
+  # MaxDelayFirst求解器配置
+  max_delay_first:
+    # 最大迭代次数
+    max_iterations: 10
+
+    # 每次最大压缩时间（秒）
+    max_compression_per_step: 30
+
+    # 最大停站压缩时间（秒）
+    max_stop_compression: 60
+  hierarchical:
+    # MIP最大列车数（裁剪后）
+    # 【专家修复】从30提升至50，在中小规模问题中保留更多受影响列车进入MIP优化
+    max_trains_for_mip: 50
+
+    # MIP最小改进阈值（分钟）
+    # MIP结果必须比FCFS减少至少此值才接受
+    # 【专家修复】改为0.5，避免微小改进被忽略，确保Hierarchical充分利用MIP优化能力
+    max_mip_improvement_minutes: 0.5
+
+    # FCFS即可满足的最大延误阈值（分钟）
+    # 小于此值直接返回FCFS结果，不启用MIP
+    max_delay_for_fcfs_minutes: 0
+
+    # 区间封锁场景MIP时间限制（秒）
+    # 区间封锁需要全局网络优化，问题复杂度高，给予更多求解时间
+    section_interrupt_time_limit: 120
+
+    # 自适应MIP时间限制参数
+    # 基于exp05结论：场景复杂度=受影响列车数×延误规模因子
+    # 简单场景(complexity≤2): base_ratio的时间限制
+    # 标准场景(complexity 2-10): 默认时间限制
+    # 复杂场景(complexity>10): boost_ratio的时间限制
+    adaptive_time_limit:
+      simple_ratio: 0.2       # 简单场景时间比例
+      complex_ratio: 1.5      # 复杂场景时间比例
+      delay_normalizer: 30.0  # 延误归一化基准（分钟）
+      delay_cap: 3.0          # 延误因子上限
+
+    # 质量门控配置
+    # exp03结论：固定阈值(15min)触发率仅11.1%，改为动态阈值
+    # 有效阈值 = max(绝对阈值, FCFS总延误 × 比例阈值)
+    gate:
+      improvement_ratio: 0.005  # 比例阈值：MIP至少改进对应指标基准值的0.5%
+
+  # GA遗传算法配置
+  ils:
+    max_ils_iterations: 100
+    initial_temp_factor: 0.015
+    cooling_rate: 0.92
+    min_temperature: 0.5
+    restart_limit: 20
+    perturb_trains: 2
+    max_perturb_trains: 5
+    reorder_max_stations: 5
+    reorder_max_pairs: 5
+    seed: 42
+    max_ls_iterations: 20
+  alns:
+    max_iterations: 200
+    segment_size: 50
+    reaction_factor: 0.1
+    initial_temp_factor: 0.15
+    cooling_rate: 0.95
+    min_temperature: 1.0
+    min_destroy_frac: 0.1
+    max_destroy_frac: 0.4
+    score_new_best: 30
+    score_better: 10
+    score_accepted: 5
+    score_rejected: 1
+    seed: 42
+  ga:
+    pop_size: 50
+    max_generations: 100
+    elite_count: 3
+    tournament_size: 3
+    crossover_prob: 0.85
+    mutation_prob: 0.15
+    mutation_sigma: 0.10
+    blx_alpha: 0.30
+    stagnation_limit: 20
+
+  # PSO粒子群优化配置
+  pso:
+    swarm_size: 30
+    max_iterations: 100
+    w_max: 0.9
+    w_min: 0.4
+    c1: 2.0
+    c2: 2.0
+    v_max: 0.2
+    stagnation_limit: 20
+
+# ============================================
+# 车站默认配置
+# ============================================
+station_defaults:
+  # 默认股道数量
+  default_track_count: 2
+
+  # 站台占用时间（秒）
+  # 列车进站前和出站后的额外占用时间
+  platform_occupancy_time: 300  # 5分钟
+
+  # 最大冗余时间（秒）
+  max_station_slack: 300  # 5分钟
+
+  # 最大区间冗余时间（秒）
+  max_section_slack: 180  # 3分钟
+
+# ============================================
+# 系统规模约束
+# ============================================
+system_limits:
+  # 最大车站数量
+  max_stations: 20
+
+  # 最大列车数量
+  max_trains: 200
+
+# ============================================
+# 场景类型配置
+# ============================================
+scenario_types:
+  temporary_speed_limit:
+    default_speed_kmh: 200
+    default_duration_minutes: 120
+
+# ============================================
+# 验证器配置
+# ============================================
+validator:
+  # 标准区间运行时间（秒）
+  # 用于验证调度方案的合理性（备用：当无法从实际时刻表计算时使用）
+  standard_section_times:
+    - from: "BJX"
+      to: "DJK"
+      time: 600  # 10分钟
+
+    - from: "DJK"
+      to: "ZBD"
+      time: 600  # 10分钟
+
+    - from: "ZBD"
+      to: "GBD"
+      time: 240  # 4分钟
+
+    - from: "GBD"
+      to: "XSD"
+      time: 360  # 6分钟
+
+    - from: "XSD"
+      to: "BDD"
+      time: 300  # 5分钟
+
+    - from: "BDD"
+      to: "DZD"
+      time: 720  # 12分钟
+
+    - from: "DZD"
+      to: "ZDJ"
+      time: 480  # 8分钟
+
+    - from: "ZDJ"
+      to: "SJP"
+      time: 540  # 9分钟
+
+    - from: "SJP"
+      to: "GYX"
+      time: 480  # 8分钟
+
+    - from: "GYX"
+      to: "XTD"
+      time: 720  # 12分钟
+
+    - from: "XTD"
+      to: "HDD"
+      time: 660  # 11分钟
+
+    - from: "HDD"
+      to: "AYD"
+      time: 720  # 12分钟
+
+  # 大站发车间隔动态阈值（秒）
+  # 【公平性修复】validator 不再硬编码，统一从配置读取
+  # 原理：大站通常有多条咽喉进路，不同股道可近似并行发车
+  large_station_thresholds:
+    mega_station:          # 特等站（>=10股道）
+      min_track_count: 10
+      min_departure_interval: 60
+    large_station:         # 大站（>=6股道）
+      min_track_count: 6
+      min_departure_interval: 90
+    normal_station:        # 普通站（（<6股道）
+      min_track_count: 0
+      min_departure_interval: 120  # 使用 constraints.min_departure_interval
+
+# ============================================
+# 公平性测试配置
+# ============================================
+testing:
+  # 延误改善率阈值（相对于基线NoOp）
+  # 定义：优化求解器相比基线的总延误减少比例必须超过此值才算"有效优化"
+  # 专家依据：若优化后总延误减少不足10%，说明优化策略基本无效
+  min_improvement_ratio_vs_baseline: 0.10
+
+  # 求解时间评分基准（秒）
+  # SolverSelector评分时，计算时间超过此值开始惩罚
+  solving_time_threshold_seconds: 60.0
+
+# ============================================
+# 指标评分基准配置
+# ============================================
+# 【公平性】所有评分基准统一从配置读取，禁止硬编码
+# 基准值含义：当指标等于基准值时，得分为0；指标为0时，得分为100
+metrics_scoring:
+  # 最大延误评分基准（分钟）
+  # 项目评分归一化参数，运营方尚未确认其业务等级
+  max_delay_baseline_minutes: 30
+
+  # 平均延误评分基准（分钟）
+  # 项目累计出发延误/受影响列车的评分归一化参数
+  avg_delay_baseline_minutes: 30
+
+  # 总延误评分基准（分钟）
+  # 项目评分参数，不是运营可承受上限
+  total_delay_baseline_minutes: 120
+
+  # 传播控制评分基准（列）
+  # 项目评分参数，不作为失控判定
+  affected_trains_baseline: 10
+
+  # 传播深度评分基准（站）
+  # 项目评分参数，不作为恢复能力认证
+  propagation_depth_baseline: 5
+
+  # 延误方差评分基准（秒²）
+  # 列车最大出发延误方差的项目评分参数（秒²）
+  delay_variance_baseline: 3600
+
+# ============================================
+# 综合评级配置
+# ============================================
+evaluation_grade:
+  on_time_rate_weight: 30
+  punctuality_strict_weight: 25
+  max_delay_weight: 20
+  affected_ratio_weight: 15
+  propagation_weight: 10
+  max_delay_thresholds: [10, 20, 30]
+  max_delay_scores: [20, 15, 10, 5]
+  propagation_thresholds: [0.5, 1.0, 2.0]
+  propagation_scores: [10, 7, 4, 1]
+  grade_thresholds: [90, 75, 60]
+
+# ============================================
+# 专家指标阈值配置
+# ============================================
+expert_metrics:
+  # 严格准点率阈值（秒）
+  # 项目严格阈值：最大出发延误<=3分钟；不是现行铁路标准认证
+  strict_punctuality_threshold_seconds: 180
+
+# ============================================
+# Agent 工作流配置
+# ============================================
+agent_workflow:
+  # ── 通用默认值 ──
+  default_objective: "min_total_delay"  # 默认优化目标
+
+  # ── ARDO 反射迭代 ──
+  ardo_max_attempts: 3           # ARDO反射最大迭代次数 (L2→L3→L4)
+  f3_enabled: false              # 目标失配(F3 支配性)检测开关：PE 判 ACCEPT 的轮次是否再触发一轮重规划
+  f3_tau_min: 0.5                # F3 容差(分钟)：被选代价劣于已执行最优超过此值方判失配
+
+  # ── L2 ReAct Agent ──
+  max_tool_rounds: 3             # ReAct工具调用最大轮次
+
+  # ── L3 规模判断阈值 ──
+  large_scale_train_threshold: 10          # 超过此列车数视为大规模
+  large_scale_delay_threshold: 30          # 超过此延误分钟数视为大规模
+  emergency_delay_threshold: 60            # 超过此延误分钟数视为紧急
+  real_time_budget_threshold: 30           # 时间预算低于此值使用FCFS
+  small_delay_threshold: 15                # 低于此延误分钟数使用MIP
+
+  # ── MIP 求解器容量 (值已迁移至 solver_selection.hard_constraints) ──
+  mip_estimated_time_seconds: 5.0          # MIP保守估计耗时（秒）
+
+  # ── L2 求解器时间限制默认值（秒）──
+  l2_time_limit_default: 120
+
+  # L2 最优性间隙默认值
+  l2_optimality_gap_default: 0.05
+
+# ============================================
+# 混合检索权重配置
+# ============================================
+hybrid_retrieval:
+  # 融合权重 (语义 + TF-IDF + 关键词, 和为1.0)
+  weight_semantic: 0.45
+  weight_tfidf: 0.25
+  weight_keyword: 0.30
+
+  # 置信度阈值
+  confidence_threshold: 0.35
+
+  # 类别不匹配惩罚系数
+  category_mismatch_penalty: 0.15
+
+# ============================================
+# SnapshotBuilder 配置
+# ============================================
+snapshot:
+  # 最小窗口大小（站数）
+  min_window_size: 2
+
+  # 最大窗口大小（站数）
+  max_window_size: 8
+
+# ============================================
+# 网络状态严重度阈值
+# ============================================
+severity_thresholds:
+  critical:
+    delay_minutes: 60
+    train_count: 30
+  high:
+    delay_minutes: 30
+    train_count: 15
+  medium:
+    delay_minutes: 15
+    train_count: 5
+
+# ============================================
+# PolicyEngine 安全策略阈值
+# ============================================
+policy_thresholds:
+  TEMP_SPEED_LIMIT:
+    max_delay_minutes: 30
+    min_feasibility_score: 0.5
+    max_risk_level: medium
+  SUDDEN_FAILURE:
+    max_delay_minutes: 45
+    min_feasibility_score: 0.4
+    max_risk_level: medium
+  SECTION_INTERRUPT:
+    max_delay_minutes: 60
+    min_feasibility_score: 0.3
+    max_risk_level: high
+  UNKNOWN:
+    max_delay_minutes: 30
+    min_feasibility_score: 0.5
+    max_risk_level: medium
+
+# ============================================
+# 事故态势感知 (assess_impact) 配置
+# ============================================
+impact_assessment:
+  # CTCS-3最小追踪间隔（分钟）= 180s/60
+  min_headway_minutes: 3
+
+  # 列车等级权重（用于加权影响评分）
+  train_level_weights:
+    G: 3.0
+    D: 2.0
+    C: 1.5
+    其他: 1.0
+
+  # 时间耦合分析窗口（分钟）
+  time_windows:
+    immediate: [0, 30]      # 立即窗口：0-30分钟
+    short_term: [30, 90]    # 短期窗口：30-90分钟
+    medium_term: [90, 180]  # 中期窗口：90-180分钟
+    long_term: [180, 9999]  # 长期窗口：>180分钟
+
+  # 紧急度判定阈值
+  urgency_thresholds:
+    low_max_weighted_score: 5
+    low_max_delay: 15
+    low_max_immediate_count: 2
+    medium_max_weighted_score: 15
+    medium_max_delay: 30
+    medium_max_immediate_count: 5
+    high_max_weighted_score: 30
+    high_max_delay: 45
+    critical_min_delay: 45
+    immediate_g_count_upgrade: 3
+    immediate_count_upgrade: 8
+    window_proximity_minutes: 120
+
+# ============================================
+# 分层求解器窗口配置
+# ============================================
+hierarchical_window:
+  # 根据最大延误动态调整空间窗口大小
+  # 【专家修复】增大窗口大小，在中小规模问题中允许MIP优化更多车站，提升Hierarchical效果
+  window_size_by_delay:
+    low_delay_threshold: 10       # 分钟
+    low_window_size: 4
+    medium_delay_threshold: 30    # 分钟
+    medium_window_size: 6
+    high_delay_threshold: 60      # 分钟
+    high_window_size: 8
+    critical_window_size: 10
+
+# ============================================
+# 工作流内部映射配置
+# ============================================
+workflow:
+  # 场景类型映射：L1提取的scene_category -> (scene_type_code, scene_type_label)
+  scene_mapping:
+    "临时限速": ["temporary_speed_limit", "临时限速"]
+    "突发故障": ["sudden_failure", "突发故障"]
+    "区间封锁": ["section_interrupt", "区间封锁"]
+
+  # 故障类型映射：关键词 -> fault_type_code
+  fault_type_mapping:
+    "雨": "rainstorm"
+    "rain": "rainstorm"
+    "风": "wind"
+    "wind": "wind"
+    "雪": "snow"
+    "snow": "snow"
+    "信号": "signal_failure"
+    "接触网": "power_failure"
+    "设备": "equipment_failure"
+
+  # 反射迭代最优结果选择权重
+  # 根据优化目标动态调整的评分权重
+  iteration_weights:
+    min_max_delay:
+      max_delay: 0.35
+      total_delay: 0.15
+      avg_delay: 0.10
+      on_time: 0.20
+      affected: 0.15
+      propagation: 0.05
+    min_avg_delay:
+      avg_delay: 0.30
+      total_delay: 0.20
+      max_delay: 0.10
+      on_time: 0.20
+      affected: 0.15
+      propagation: 0.05
+    min_total_delay:
+      total_delay: 0.35
+      max_delay: 0.15
+      avg_delay: 0.10
+      on_time: 0.20
+      affected: 0.15
+      propagation: 0.05
+
+  # 产品口径声明，产品引擎不按此键切换执行路径；实验复现由 experiments runner 提供。
+  mode: "full"
+
+# ============================================
+# LLM 调用参数配置
+# ============================================
+# 采样三源：本段为 L2/L4 运行真相源；templates.yaml 内 temperature/max_tokens 为文档字段（仅 get_system_prompt
+# 取 system 文本，无采样消费者；若改走 execute_prompt 则模板值优先，须与本段同步）；其余层采样硬编码于调用点。
+llm_params:
+  intent_temperature: 0.1
+  intent_max_tokens: 256
+  light_temperature: 0.3
+  light_max_tokens: 1024
+  light_history_messages: 10
+  l1_temperature: 0.0
+  l1_max_tokens: 512
+  # L2 Agent 温度参数（越低越确定性；与 layer2_planner._call_llm 实际调用一致）
+  agent_temperature: 0.1
+
+  # L2 Agent 最大输出长度（tool call JSON 通常 200-400 tokens，512 足够）
+  agent_max_tokens: 512
+
+  # L4 评估温度参数
+  evaluation_temperature: 0.3
+
+  # L4 评估最大输出长度
+  evaluation_max_tokens: 1024
+
+  # 本地 provider 采样 top_p（LocalLLMEngine 4 生成入口；远端 provider 无此参数）
+  local_top_p: 0.9
+
+  # 远端 DashScope thinking 支持模型名单（llm_adapter.py:728 经 DispatchEnvConfig.get 读取；
+  # 消费前置：provider=dashscope 且 DASHSCOPE_ENABLE_THINKING；值==代码内 .get 缺省，接线后 yaml 为真相源）
+  supported_thinking_models:
+    - qwen-max
+    - qwen3-72b
+    - qwen3-14b
+    - qwen-turbo
+    - qwen3.6-plus
+
+# 运行配置；优先级：环境变量 > 本机 YAML > 本文件。相对模型路径以仓根解析。
+llm:
+  provider: vllm
+  local:
+    base_model_path: qwen
+    tokenize_cache_size: 16
+    stream_timeout: 120
+    stream_join_seconds: 5
+    lora_adapter_path: models/adapters/v5-20260715-104144/checkpoint-150
+    device: cuda
+    device_id: -2
+    dtype: float16
+    quantization: auto
+    quant_type: nf4
+    double_quant: null
+    full_precision_min_gb: 20
+    quantization_min_gb: 6
+    double_quant_min_gb: 8
+  l1:
+    extraction_mode: finetuned
+    provider: null  # 默认跟随 llm.provider；环境变量 L1_FINETUNED_PROVIDER 可独立覆盖。
+    model_name: null  # 默认使用 llm.vllm.lora_model 的注册名。
+    model_path: ''
+    api_url: null  # 默认跟随 llm.vllm.base_url。
+  domain_qa:
+    enabled: false  # 本机对比和调用契约通过后，由机器配置启用；不替换L1。
+    adapter_path: null
+    corpus_path: railway_dispatch/knowledge/domain_qa/exports/product_qa_v4_correction_20261005
+    corpus_manifest_sha256: null
+    context_max_chars: 4000
+    temperature: 0.0
+    max_tokens: 512
+  general_adapter_path: null  # 原基座调用的部署适配器；L1仍用local.lora_adapter_path。
+  dashscope:
+    model: qwen3.5-plus-2026-02-15
+    asr_models:
+    - model: paraformer-realtime-v2
+      sample_rate: 16000
+    - model: paraformer-realtime-v1
+      sample_rate: 16000
+    - model: paraformer-realtime-8k-v2
+      sample_rate: 8000
+    - model: paraformer-realtime-8k-v1
+      sample_rate: 8000
+    models:
+    - qwen3.5-plus-2026-02-15
+    - qwen3.6-plus-2026-04-02
+    - qwen3.5-plus-2026-04-20
+    - qwen3.6-27b
+    - qwen3.6-35b-a3b
+    - qwen3.5-35b-a3b
+    - qwen3.5-122b-a10b
+    - deepseek-v4-pro
+    - qwen3.6-max-preview
+    enable_thinking: false
+    thinking_supported_models:
+    - qwen-max
+    - qwen3-72b
+    - qwen3-14b
+  ollama:
+    base_url: http://localhost:11434
+    model: qwen2.5:1.5b
+  vllm:
+    base_url: http://localhost:8000/v1
+    base_model: railway-dispatch
+    lora_model: l1-ft
+    server:
+      host: 127.0.0.1
+      port: 8000
+      dtype: float16
+      max_model_len: 4096
+      gpu_memory_utilization: 0.9
+      max_num_seqs: 256
+      enable_prefix_caching: true
+      quantization: null
+      startup_timeout: 120
+      health_check_interval: 2
+    wsl:
+      distro: ''
+      venv: lh
+  transformers:
+    model_path: ''
+    device: cuda
+    max_length: 4096
+  force_llm_mode: true
+  openai:
+    model: gpt-4o
+rag:
+  facts:
+    root: knowledge/l1_foundation
+  context:
+    top_k: 3
+    excerpt_chars: 700
+    max_chars: 3000
+    layers: {L1: true, L2: true, L3: true, L4: true, LIGHT: true}
+  embedding:
+    device_id: -2
+    model_path: models/bge-m3
+    max_length: 8192
+    batch_size: 32
+    cache_size: 512
+    use_fp16: true
+  retrieval:
+    semantic_min_score: 0.3
+    semantic_score_scale: 8.0
+    semantic_text_limit: 800
+    layer_min_score: 0.35
+    layer_text_limit: 400
+  hybrid:
+    weights:
+      term: [0.7, 0.3]
+      scenario_dense: [0.6, 0.4]
+      scenario: [0.55, 0.45]
+      action: [0.4, 0.6]
+      general: [0.5, 0.5]
+    dense_scenario_min_hits: 3
+    vector_candidate_min_count: 10
+    vector_candidate_multiplier: 2
+    vector_min_score: 0.3
+    default_min_score: 0.25
+    scene_min_score: 0.2
+    bm25_k1: 1.5
+    bm25_b: 0.75
+    primary_keyword_boost: 3.0
+    keyword_boost: 1.5
+    title_boost: 2.0
+  routes:
+    L1:
+      allowed_categories: [operations, l1_foundation]
+      blocked_categories: [l3_strategy, l4_cases, portfolio, rules, reference]
+      query_enhancements: [处置流程, 应急响应, 操作规程, 延误量级, 影响范围]
+      relevance_threshold: 0.15
+      fallback_order: [operations, l1_foundation]
+    L2:
+      allowed_categories: [l3_strategy, portfolio, l4_cases]
+      blocked_categories: [operations, l1_foundation, rules, reference]
+      query_enhancements: [求解器约束, 物理可行性, 时间性能, 规模约束, 场景规则]
+      relevance_threshold: 0.35
+      fallback_order: [portfolio, l3_strategy]
+    L3:
+      allowed_categories: [l3_strategy, rules, l1_foundation]
+      blocked_categories: [operations, l4_cases, portfolio, reference]
+      query_enhancements: [追踪间隔, 约束检查, 运行图]
+      relevance_threshold: 0.15
+      fallback_order: [l3_strategy, rules]
+    L4:
+      allowed_categories: [l1_foundation, rules, reference]
+      blocked_categories: [operations, l3_strategy, l4_cases, portfolio]
+      query_enhancements: [技规, 行规, 约束检查, 合规, 发车条件, 股道使用]
+      relevance_threshold: 0.15
+      fallback_order: [l1_foundation, rules]
+    LIGHT:
+      allowed_categories: [operations, l1_foundation, rules, reference]
+      blocked_categories: [l3_strategy, l4_cases, portfolio]
+      query_enhancements: []
+      relevance_threshold: 0.2
+      fallback_order: [l1_foundation, operations, rules]
+    FRONTEND:
+      allowed_categories: [operations, l1_foundation, l3_strategy, rules, reference]
+      blocked_categories: []
+      query_enhancements: []
+      relevance_threshold: 0.0
+      fallback_order: [l1_foundation, operations, rules]
+harness:
+  # Persistent task/events and graph checkpoints; separate from chat history/knowledge.
+  state_dir: data/harness
+  rolling_stage_references: false
+  # Application input+output ceiling; actual model native window also applies.
+  context_total_tokens: 16384
+mcp:
+  name: railway-dispatch
+  tools: [get_train_status, query_timetable, quick_line_overview, check_impact_cascade, network_status]
+app:
+  web_host: 127.0.0.1
+  web_port: 8081
+  ssl_cert_path: railway_dispatch/certs/cert.pem
+  ssl_key_path: railway_dispatch/certs/key.pem
+  use_real_data: true
+  log_level: INFO
+  agent_mode: null
+  chat_max_messages: 40
+  chat_max_sessions: 100
+  # 本机会话台账，与训练/知识案例库分开；修改路径后重启本机单进程服务。
+  chat_store_path: data/chat_history.sqlite3
+  agent_history_messages: 20
+  stream_poll_seconds: 0.15
+  stream_join_seconds: 2
+  # Same-origin access is the default. Add explicit origins only when a
+  # separately hosted, trusted frontend is required.
+  cors_origins: []
+  upload_max_bytes: 10485760
+  # Production responses omit exception details; diagnostics remain in logs.
+  expose_error_details: false
+timeouts:
+  agent: 300
+  workflow: 120
+  llm: 60
+  vllm: 10
+  ollama: 60

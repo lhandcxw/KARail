@@ -1,0 +1,16 @@
+{
+  "schema_version": "karail_qa_runtime_v1",
+  "scope": "runtime_evidence_only",
+  "origin_export": "product_qa_v4_correction_20261005",
+  "origin_manifest_sha256": "6c63dee2ce7f93fb5f73f40e0c91b3908de88f661ec222bc1b2d1dcdd396b287",
+  "members": [
+    {
+      "path": "sources.snapshot.jsonl",
+      "sha256": "be6108dbf74ee91737a5f739126129d58cda576d4d4b8fd323bebae14fb9c1f8"
+    },
+    {
+      "path": "evidence_units.jsonl",
+      "sha256": "0ce60b4179a525d3616c5e6ebcde3283e961e533db36ff31de5d11e90507a3ce"
+    }
+  ]
+}

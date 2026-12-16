@@ -1,0 +1,92 @@
+{
+  "temporary_speed_limit_abstract_v0": {
+    "affected_trains": {
+      "mean": 8.591666666666667,
+      "std": 6.240320282022569
+    },
+    "total_delay_fcfs_min": {
+      "mean": 1016.6,
+      "std": 1544.979408708522
+    },
+    "max_delay_fcfs_min": {
+      "mean": 25.1,
+      "std": 19.468093555011148
+    },
+    "propagation_depth": {
+      "mean": 6.533333333333333,
+      "std": 3.6261396675926427
+    },
+    "station_centrality": {
+      "mean": 0.45603333333333346,
+      "std": 0.3077091411634626
+    },
+    "traffic_density": {
+      "mean": 0.7808000000000009,
+      "std": 0.10149610829977665
+    },
+    "network_scope": {
+      "mean": 0.05838333333333327,
+      "std": 0.0424396008725603
+    }
+  },
+  "sudden_failure_abstract_v1": {
+    "affected_trains": {
+      "mean": 1.0416666666666667,
+      "std": 0.1998263134713633
+    },
+    "total_delay_fcfs_min": {
+      "mean": 141.38333333333333,
+      "std": 146.25612142934582
+    },
+    "max_delay_fcfs_min": {
+      "mean": 25.066666666666666,
+      "std": 19.51227533858851
+    },
+    "propagation_depth": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "station_centrality": {
+      "mean": 0.7458666666666667,
+      "std": 0.154398830594305
+    },
+    "traffic_density": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "network_scope": {
+      "mean": 0.5349000000000002,
+      "std": 0.3925281178888124
+    }
+  },
+  "section_blockage_abstract_v1": {
+    "affected_trains": {
+      "mean": 2.9,
+      "std": 2.447447650104084
+    },
+    "total_delay_fcfs_min": {
+      "mean": 326.93333333333334,
+      "std": 489.6626854841563
+    },
+    "max_delay_fcfs_min": {
+      "mean": 25.383333333333333,
+      "std": 20.06247879888116
+    },
+    "propagation_depth": {
+      "mean": 2.575,
+      "std": 1.891483104162797
+    },
+    "station_centrality": {
+      "mean": 0.7458666666666667,
+      "std": 0.154398830594305
+    },
+    "traffic_density": {
+      "mean": 1.0,
+      "std": 1.0
+    },
+    "network_scope": {
+      "mean": 1.4810749999999997,
+      "std": 1.8600344045317192
+    }
+  }
+}

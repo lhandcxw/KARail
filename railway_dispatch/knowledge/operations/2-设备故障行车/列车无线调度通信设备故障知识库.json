@@ -1,0 +1,42 @@
+{
+  "scene_id": "WIRELESS_COMM_EQUIPMENT_FAILURE",
+  "scene_name": "列车无线调度通信设备故障",
+  "category": "设备故障",
+  "basis": [
+    "《铁路技术管理规程》（高速铁路部分）第379条、第380条、第381条、第382条。"
+  ],
+  "keywords": {
+    "primary": ["无线调度通信设备故障", "GSM-R故障", "FAS终端故障", "通信设备故障"],
+    "secondary": ["CTCS-3级降级", "调度命令无线传输"]
+  },
+  "key_notes": [
+    "立即通知通信部门进行故障处理。",
+    "FAS终端、GSM-R无线通信等设备故障时，需登记《行车设备检查登记簿》。"
+  ],
+  "operations": [
+    {
+      "step_id": 1,
+      "phase": "通报相关岗位",
+      "priority": "high",
+      "time_limit": "立即",
+      "actions": [
+        "了解情况，通知值班副主任及电务(通信)部门。",
+        "设备故障时，登记《行车设备检查登记簿》。"
+      ]
+    },
+    {
+      "step_id": 2,
+      "phase": "根据故障情况，进行相应处置",
+      "priority": "critical",
+      "time_limit": "立即",
+      "condition_logic": {
+        "if": "GSM-R故障",
+        "then": { "operation": "CTCS-3级降为CTCS-2级" }
+      },
+      "actions": [
+        "GSM-R故障时，CTCS-3级降为CTCS-2级时，按CTCS-2级行车。",
+        "影响调度命令无线传输功能时，采用人工方式传输调度命令。"
+      ]
+    }
+  ]
+}

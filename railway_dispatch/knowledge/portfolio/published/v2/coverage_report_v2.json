@@ -1,0 +1,24 @@
+{
+  "schema_version": "coverage_v2.0",
+  "total_scenarios": 540,
+  "total_solver_profiles": 4320,
+  "successful_profiles": 4320,
+  "success_rate": 100.0,
+  "by_family": {
+    "temporary_speed_limit_abstract_v0": {
+      "scenarios": 180,
+      "profiles": 1440,
+      "successful": 1440
+    },
+    "sudden_failure_abstract_v1": {
+      "scenarios": 180,
+      "profiles": 1440,
+      "successful": 1440
+    },
+    "section_blockage_abstract_v1": {
+      "scenarios": 180,
+      "profiles": 1440,
+      "successful": 1440
+    }
+  }
+}

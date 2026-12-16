@@ -1,0 +1,1570 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total_terms": 55,
+    "description": "High-speed rail dispatching terminology glossary - terminology definitions, abbreviations, and professional jargon for LLM knowledge injection",
+    "last_updated": "2026-05-07"
+  },
+  "terms": [
+    {
+      "term_id": "GLOSS_CTC",
+      "term": "CTC",
+      "abbreviation_of": "Centralized Traffic Control",
+      "chinese_full": "调度集中系统",
+      "category": "system",
+      "definition": "调度集中系统（CTC）是铁路行车指挥的自动化系统，由调度所CTC设备和车站CTC设备组成，具备分散自律控制和非常站控两种模式。实现列车进路的自动/人工办理、列车运行实时追踪、调度命令下达、站间透明等功能。当CTC设备故障时可能出现灰屏、不能下达运行计划、不能自动触发进路、不能正确显示列车占用状态等异常。",
+      "usage_context": "CTC正常时列车调度员通过系统远程排列进路、监控运行。CTC故障时需转为非常站控模式，采取人工或电话方式指挥。",
+      "related_terms": [
+        "GLOSS_CTCS",
+        "GLOSS_联锁",
+        "GLOSS_闭塞",
+        "GLOSS_RBC",
+        "GLOSS_TCC",
+        "GLOSS_TSRS",
+        "GLOSS_GSMR",
+        "GLOSS_非常站控",
+        "GLOSS_灰屏"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第85-88条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第365-369条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "CTC",
+        "调度集中",
+        "CTC故障",
+        "CTC设备故障"
+      ]
+    },
+    {
+      "term_id": "GLOSS_CTCS",
+      "term": "CTCS",
+      "abbreviation_of": "Chinese Train Control System",
+      "chinese_full": "中国列车运行控制系统",
+      "category": "system",
+      "definition": "中国列车运行控制系统（CTCS）是我国铁路列车运行控制的技术标准体系，分为CTCS-0至CTCS-4共5个等级。高铁主要使用CTCS-2级（基于轨道电路+应答器，面向200-250km/h）和CTCS-3级（基于GSM-R无线通信+轨道电路，面向300-350km/h）。CTCS-2级区段信号机常态点灯，CTCS-3级区段信号机常态灭灯。",
+      "usage_context": "CTCS-3级区段列车通过GSM-R接收行车许可，CTCS-2级区段通过轨道电路和应答器接收。级间转换失败时需停车手动转换。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_RBC",
+        "GLOSS_TCC",
+        "GLOSS_应答器",
+        "GLOSS_GSMR",
+        "GLOSS_ATP"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第101-104条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "TCR_ONBOARD_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "CTCS",
+        "列控系统",
+        "CTCS-2",
+        "CTCS-3",
+        "级间转换"
+      ]
+    },
+    {
+      "term_id": "GLOSS_ATP",
+      "term": "ATP",
+      "abbreviation_of": "Automatic Train Protection",
+      "chinese_full": "列车自动防护系统",
+      "category": "system",
+      "definition": "列车自动防护系统（ATP）是CTCS列控系统的核心车载设备，负责列车超速防护、行车许可接收、制动干预。ATP故障时列车须降级运行至LKJ方式或隔离模式。",
+      "usage_context": "CTCS-3级区段列车依赖ATP接收行车许可，ATP故障时需转入CTCS-2级部分监控模式或LKJ方式运行。",
+      "related_terms": [
+        "GLOSS_CTCS",
+        "GLOSS_LKJ",
+        "GLOSS_列控车载设备",
+        "GLOSS_机车信号"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第357-361条"
+        }
+      ],
+      "scenario_refs": [
+        "TCR_ONBOARD_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "ATP",
+        "列车自动防护",
+        "列控车载设备故障"
+      ]
+    },
+    {
+      "term_id": "GLOSS_LKJ",
+      "term": "LKJ",
+      "abbreviation_of": "Train Operation Monitoring Device",
+      "chinese_full": "列车运行监控装置",
+      "category": "system",
+      "definition": "列车运行监控装置（LKJ）是具有监控、记录、显示及报警功能的车载设备，用于最高运行速度不超过160km/h的机车。在CTCS-2/3级区段，当ATP故障时动车组可转为LKJ方式控车运行。",
+      "usage_context": "装备LKJ的动车组在ATP故障时可改按LKJ方式运行；站内轨道电路分路不良时LKJ控车的列车按特定方式办理。",
+      "related_terms": [
+        "GLOSS_ATP",
+        "GLOSS_GYK",
+        "GLOSS_CTCS",
+        "GLOSS_机车信号"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第89-90条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第362-364条"
+        }
+      ],
+      "scenario_refs": [
+        "TCR_ONBOARD_EQUIPMENT_FAILURE",
+        "LKJ_GYK_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "LKJ",
+        "列车运行监控",
+        "LKJ方式运行"
+      ]
+    },
+    {
+      "term_id": "GLOSS_GYK",
+      "term": "GYK",
+      "abbreviation_of": "Track Car Operation Control Device",
+      "chinese_full": "轨道车运行控制设备",
+      "category": "system",
+      "definition": "轨道车运行控制设备（GYK）是用于轨道车等自轮运转特种设备的运行控制装置，功能类似LKJ。GYK故障时需按特定方式组织行车。",
+      "usage_context": "轨道车、轨道检查车等自轮运转特种设备使用GYK控车。GYK故障时比照LKJ故障处理。",
+      "related_terms": [
+        "GLOSS_LKJ",
+        "GLOSS_自轮运转特种设备"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第89条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第362-364条"
+        }
+      ],
+      "scenario_refs": [
+        "LKJ_GYK_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "GYK",
+        "轨道车运行控制"
+      ]
+    },
+    {
+      "term_id": "GLOSS_RBC",
+      "term": "RBC",
+      "abbreviation_of": "Radio Block Center",
+      "chinese_full": "无线闭塞中心",
+      "category": "system",
+      "definition": "无线闭塞中心（RBC）是CTCS-3级列控系统的地面核心设备，通过GSM-R向列车发送行车许可（MA），实现移动闭塞。RBC与CTC、计算机联锁、TSRS等系统接口。",
+      "usage_context": "CTCS-3级区段列车通过RBC获取行车许可。RBC故障时影响范围内列车需降级运行。",
+      "related_terms": [
+        "GLOSS_CTCS",
+        "GLOSS_GSMR",
+        "GLOSS_TSRS",
+        "GLOSS_CTC"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第101条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "RBC",
+        "无线闭塞中心"
+      ]
+    },
+    {
+      "term_id": "GLOSS_TCC",
+      "term": "TCC",
+      "abbreviation_of": "Train Control Center",
+      "chinese_full": "列控中心",
+      "category": "system",
+      "definition": "列控中心（TCC）是CTCS-2级列控系统的地面核心设备，负责根据轨道电路占用状态和联锁进路信息生成行车许可，通过轨道电路和应答器发送给列车。TCC与计算机联锁、CTC、信号集中监测系统接口。",
+      "usage_context": "TCC故障时在CTC/TDCS车务终端报警，需在运统-46登记后按行车限制条件组织行车。",
+      "related_terms": [
+        "GLOSS_CTCS",
+        "GLOSS_RBC",
+        "GLOSS_LEU",
+        "GLOSS_应答器",
+        "GLOSS_轨道电路"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第101条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "TCC",
+        "列控中心"
+      ]
+    },
+    {
+      "term_id": "GLOSS_TSRS",
+      "term": "TSRS",
+      "abbreviation_of": "Temporary Speed Restriction Server",
+      "chinese_full": "临时限速服务器",
+      "category": "system",
+      "definition": "临时限速服务器（TSRS）是CTCS列控系统中集中管理临时限速命令的设备，负责临时限速的设置、取消、存储和分发。TSRS与CTC、RBC、TCC接口。",
+      "usage_context": "列车调度员设置临时限速时，命令通过CTC下达给TSRS，TSRS再分发给相关RBC/TCC。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_RBC",
+        "GLOSS_TCC",
+        "GLOSS_临时限速"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第86条"
+        }
+      ],
+      "scenario_refs": [],
+      "keywords": [
+        "TSRS",
+        "临时限速服务器"
+      ]
+    },
+    {
+      "term_id": "GLOSS_LEU",
+      "term": "LEU",
+      "abbreviation_of": "Lineside Electronic Unit",
+      "chinese_full": "轨旁电子单元",
+      "category": "system",
+      "definition": "轨旁电子单元（LEU）是CTCS-2级列控系统中连接列控中心和应答器的接口设备，将列控中心生成的报文转发给有源应答器。LEU故障时在CTC/TDCS车务终端报警。",
+      "usage_context": "LEU故障时需在运统-46内登记设备停用及影响范围，按设备部门登记要求组织行车。",
+      "related_terms": [
+        "GLOSS_TCC",
+        "GLOSS_应答器",
+        "GLOSS_CTCS"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "LEU",
+        "轨旁电子单元"
+      ]
+    },
+    {
+      "term_id": "GLOSS_CIR",
+      "term": "CIR",
+      "abbreviation_of": "Cab Integrated Radio",
+      "chinese_full": "机车综合无线通信设备",
+      "category": "system",
+      "definition": "机车综合无线通信设备（CIR）是安装在动车组司机室的综合通信终端，集成GSM-R语音和数据通信、450MHz模拟通信等功能。用于车机联控、调度命令接收、车次号校核等。",
+      "usage_context": "CIR故障时影响列车无线调度通信，须按通信设备故障办法处理。",
+      "related_terms": [
+        "GLOSS_GSMR",
+        "GLOSS_调度命令"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第142-143条"
+        }
+      ],
+      "scenario_refs": [
+        "WIRELESS_COMM_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "CIR",
+        "机车综合无线通信",
+        "列车无线调度通信"
+      ]
+    },
+    {
+      "term_id": "GLOSS_GSMR",
+      "term": "GSM-R",
+      "abbreviation_of": "GSM for Railways",
+      "chinese_full": "铁路数字移动通信系统",
+      "category": "system",
+      "definition": "GSM-R是铁路专用的数字移动通信系统，为调度通信、车次号传输、列控数据传输（CTCS-3级）等提供无线承载。具备语音组呼、广播呼叫、功能号呼叫等铁路特色功能。",
+      "usage_context": "CTCS-3级区段列车通过GSM-R接收行车许可。GSM-R与CTC结合实现调度命令、进路预告等向司机传送。",
+      "related_terms": [
+        "GLOSS_CTCS",
+        "GLOSS_CTC",
+        "GLOSS_CIR",
+        "GLOSS_FAS"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第142条"
+        }
+      ],
+      "scenario_refs": [
+        "WIRELESS_COMM_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "GSM-R",
+        "铁路移动通信",
+        "无线通信"
+      ]
+    },
+    {
+      "term_id": "GLOSS_FAS",
+      "term": "FAS",
+      "abbreviation_of": "Fixed Access Switching",
+      "chinese_full": "固定用户接入交换机",
+      "category": "system",
+      "definition": "FAS是铁路调度通信网中有线部分的交换设备，与GSM-R系统互联，实现有线调度台与无线用户（列车司机）的语音通信。",
+      "usage_context": "调度所通过FAS接入GSM-R网络，实现列调与司机之间的语音呼叫。",
+      "related_terms": [
+        "GLOSS_GSMR",
+        "GLOSS_CTC"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "FAS",
+        "固定接入交换"
+      ]
+    },
+    {
+      "term_id": "GLOSS_联锁",
+      "term": "联锁",
+      "abbreviation_of": null,
+      "chinese_full": "车站信号联锁设备",
+      "category": "equipment",
+      "definition": "联锁设备是确保车站信号、道岔和进路之间相互制约关系的安全设备。计算机联锁设备具备与TCC、信号集中监测系统、CTC/TDCS的接口功能，CTCS-3级区段还应具有与RBC的接口。核心原则：进路正确道岔锁闭后才能开放信号，信号开放后敌对信号不能开放。",
+      "usage_context": "站内正线及到发线上的道岔均须与有关信号机联锁。联锁设备故障时需按非正常行车办法组织行车。",
+      "related_terms": [
+        "GLOSS_道岔",
+        "GLOSS_CTC",
+        "GLOSS_信号机",
+        "GLOSS_RBC"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第77-82条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "SWITCH_LOSE_INDICATION",
+        "TRAIN_OCCUPATION_LOSS",
+        "STATION_RED_LIGHT_OCCUPATION"
+      ],
+      "keywords": [
+        "联锁",
+        "计算机联锁",
+        "联锁设备",
+        "联锁关系"
+      ]
+    },
+    {
+      "term_id": "GLOSS_闭塞",
+      "term": "闭塞",
+      "abbreviation_of": null,
+      "chinese_full": "区间闭塞设备",
+      "category": "equipment",
+      "definition": "闭塞设备是确保区间（两车站之间）同一时间只允许一列车运行的设备。高铁使用自动闭塞（通过轨道电路自动检测列车占用并控制信号）和自动站间闭塞。双线区段自动闭塞设备应具备正方向自动闭塞、反方向自动站间闭塞的功能。",
+      "usage_context": "自动闭塞区间通过信号机显示前方闭塞分区状态。闭塞分区轨道电路红光带时影响自动闭塞正常工作。",
+      "related_terms": [
+        "GLOSS_轨道电路",
+        "GLOSS_闭塞分区",
+        "GLOSS_信号机",
+        "GLOSS_站间闭塞"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第83-84条"
+        }
+      ],
+      "scenario_refs": [
+        "INTERVAL_SIGNAL_FAILURE",
+        "TRAIN_OCCUPATION_LOSS"
+      ],
+      "keywords": [
+        "闭塞",
+        "自动闭塞",
+        "自动站间闭塞",
+        "电话闭塞"
+      ]
+    },
+    {
+      "term_id": "GLOSS_轨道电路",
+      "term": "轨道电路",
+      "abbreviation_of": null,
+      "chinese_full": "轨道电路",
+      "category": "equipment",
+      "definition": "轨道电路是利用钢轨作为导体构成的电气回路，用于自动检测线路是否被列车占用。轨道电路非列车占用红光带（即无车时显示红灯占用状态）是常见信号故障，可能原因包括断轨、绝缘破损、分路不良等。",
+      "usage_context": "轨道电路正常显示：有车占用→红光带；无车空闲→无显示。出现非列车占用红光带时须登记运统-46并通知工务、电务检查处理。",
+      "related_terms": [
+        "GLOSS_红光带",
+        "GLOSS_分路不良",
+        "GLOSS_闭塞分区",
+        "GLOSS_运统46"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370-375条"
+        }
+      ],
+      "scenario_refs": [
+        "TRAIN_OCCUPATION_LOSS",
+        "STATION_RED_LIGHT_OCCUPATION",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "轨道电路",
+        "非列车占用红光带",
+        "轨道区段"
+      ]
+    },
+    {
+      "term_id": "GLOSS_闭塞分区",
+      "term": "闭塞分区",
+      "abbreviation_of": null,
+      "chinese_full": "闭塞分区",
+      "category": "equipment",
+      "definition": "闭塞分区是自动闭塞区间相邻两通过信号机之间（或进站信号机与第一通过信号机之间）的线路区段。每个闭塞分区设轨道电路检测列车占用，信号机根据前方闭塞分区状态自动变换显示。",
+      "usage_context": "闭塞分区轨道电路非列车占用红光带时，列车调度员应立即通知区间内列车停车，确认空闲后方可逐列恢复运行。",
+      "related_terms": [
+        "GLOSS_闭塞",
+        "GLOSS_轨道电路",
+        "GLOSS_红光带",
+        "GLOSS_通过信号机"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第373-374条"
+        }
+      ],
+      "scenario_refs": [
+        "INTERVAL_SIGNAL_FAILURE",
+        "TRAIN_OCCUPATION_LOSS"
+      ],
+      "keywords": [
+        "闭塞分区",
+        "分区轨道电路"
+      ]
+    },
+    {
+      "term_id": "GLOSS_进站信号机",
+      "term": "进站信号机",
+      "abbreviation_of": null,
+      "chinese_full": "进站信号机",
+      "category": "equipment",
+      "definition": "设于车站入口处的信号机，防护接车进路。进站信号机故障或接车进路上道岔失去表示/轨道电路红光带时，引导信号能开放则开放引导信号接车，不能开放时发布调度命令司机凭命令越过。",
+      "usage_context": "进站信号机故障时，在确认接车进路空闲和进路准备妥当后，开放引导信号或发布调度命令。",
+      "related_terms": [
+        "GLOSS_信号机",
+        "GLOSS_引导信号",
+        "GLOSS_道岔",
+        "GLOSS_调度命令"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "STATION_ARRIVAL_SIGNAL_FAILURE",
+        "SWITCH_LOSE_INDICATION",
+        "TRAIN_OCCUPATION_LOSS"
+      ],
+      "keywords": [
+        "进站信号机",
+        "接车进路信号机"
+      ]
+    },
+    {
+      "term_id": "GLOSS_出站信号机",
+      "term": "出站信号机",
+      "abbreviation_of": null,
+      "chinese_full": "出站信号机",
+      "category": "equipment",
+      "definition": "设于车站发车线出口处的信号机，防护发车进路。出站信号机故障时，引导信号能开放则开放引导信号发车，不能开放时发布调度命令司机凭命令发车。",
+      "usage_context": "出站信号机不能开放时，确认区间空闲和发车进路空闲后发布调度命令。对通过列车应预告司机。",
+      "related_terms": [
+        "GLOSS_信号机",
+        "GLOSS_引导信号",
+        "GLOSS_调度命令"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第371条"
+        }
+      ],
+      "scenario_refs": [
+        "STATION_DEPARTURE_SIGNAL_FAILURE",
+        "SWITCH_LOSE_INDICATION"
+      ],
+      "keywords": [
+        "出站信号机",
+        "发车进路信号机"
+      ]
+    },
+    {
+      "term_id": "GLOSS_通过信号机",
+      "term": "通过信号机",
+      "abbreviation_of": null,
+      "chinese_full": "区间通过信号机",
+      "category": "equipment",
+      "definition": "设于自动闭塞区间各闭塞分区入口处的信号机，自动显示前方闭塞分区状态。区间通过信号机故障时，列车调度员应立即通知已进入故障地点的列车立即停车。",
+      "usage_context": "区间通过信号机故障或闭塞分区非列车占用红光带时，须确认空闲后方可放行，按站间组织行车。",
+      "related_terms": [
+        "GLOSS_闭塞分区",
+        "GLOSS_轨道电路",
+        "GLOSS_红光带",
+        "GLOSS_信号机"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第373-374条"
+        }
+      ],
+      "scenario_refs": [
+        "INTERVAL_SIGNAL_FAILURE",
+        "TRAIN_OCCUPATION_LOSS"
+      ],
+      "keywords": [
+        "通过信号机",
+        "区间通过信号机"
+      ]
+    },
+    {
+      "term_id": "GLOSS_引导信号",
+      "term": "引导信号",
+      "abbreviation_of": null,
+      "chinese_full": "引导信号",
+      "category": "equipment",
+      "definition": "引导信号是进站/出站/通过信号机在故障或特殊情况下开放的特殊信号，允许列车在确认进路空闲后以不超过40km/h（动车组装备LKJ时）或20km/h（未装备LKJ时）速度进站或通过。引导信号能开放时优先于发布调度命令。",
+      "usage_context": "信号机故障时优先尝试开放引导信号，引导信号不能开放时才发布调度命令。",
+      "related_terms": [
+        "GLOSS_进站信号机",
+        "GLOSS_出站信号机",
+        "GLOSS_通过信号机",
+        "GLOSS_调度命令"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370-372条"
+        }
+      ],
+      "scenario_refs": [
+        "STATION_ARRIVAL_SIGNAL_FAILURE",
+        "STATION_DEPARTURE_SIGNAL_FAILURE",
+        "SWITCH_LOSE_INDICATION"
+      ],
+      "keywords": [
+        "引导信号",
+        "开放引导信号"
+      ]
+    },
+    {
+      "term_id": "GLOSS_机车信号",
+      "term": "机车信号",
+      "abbreviation_of": null,
+      "chinese_full": "机车信号",
+      "category": "equipment",
+      "definition": "机车信号是安装在司机室的信号复示设备，连续复示前方地面信号机的显示。连续式机车信号的显示应与线路上列车接近的地面信号机的显示含义相符。",
+      "usage_context": "地面信号与机车信号显示不一致时，司机应立即采取减速或停车措施。机车信号故障时按LKJ方式或隔离模式运行。",
+      "related_terms": [
+        "GLOSS_ATP",
+        "GLOSS_LKJ",
+        "GLOSS_信号机",
+        "GLOSS_列控车载设备"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第89条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第362-364条"
+        }
+      ],
+      "scenario_refs": [
+        "LKJ_GYK_SIGNAL_FAILURE",
+        "TCR_ONBOARD_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "机车信号",
+        "连续式机车信号"
+      ]
+    },
+    {
+      "term_id": "GLOSS_灰屏",
+      "term": "灰屏",
+      "abbreviation_of": null,
+      "chinese_full": "CTC/联锁设备全部灰屏",
+      "category": "operation",
+      "definition": "灰屏是CTC或联锁设备全部显示失效的状态，调度所和车站的CTC显示终端全部变为灰色无信息显示，无法监控列车占用状态和信号设备状态。灰屏是CTC设备最严重的故障状态之一。分为：调度所和车站均灰屏、仅车站灰屏（调度所有显示）。",
+      "usage_context": "灰屏时须立即通知已进入区间列车停车，通知电务部门处理。暂时无法修复时转为非常站控，按站间组织行车。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_非常站控",
+        "GLOSS_运统46",
+        "GLOSS_红光带"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第369条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "灰屏",
+        "CTC灰屏",
+        "全部灰屏",
+        "设备灰屏"
+      ]
+    },
+    {
+      "term_id": "GLOSS_非常站控",
+      "term": "非常站控",
+      "abbreviation_of": null,
+      "chinese_full": "非常站控模式",
+      "category": "operation",
+      "definition": "非常站控是CTC系统的一种应急操作模式。当CTC设备故障、施工维修需要时，脱离调度集中系统控制，转为车站联锁控制台由车站值班员人工办理的模式。转为非常站控时，车站值班员接管进路排列权限。",
+      "usage_context": "CTC设备登记停用或全站表示信息中断未及时恢复时，应转为非常站控。调度所和车站CTC设备均不能正确显示列车占用状态时，通知车站转为非常站控。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_灰屏",
+        "GLOSS_联锁"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第86条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第368条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "非常站控",
+        "转为非常站控"
+      ]
+    },
+    {
+      "term_id": "GLOSS_红光带",
+      "term": "红光带",
+      "abbreviation_of": null,
+      "chinese_full": "轨道电路红光带",
+      "category": "operation",
+      "definition": "红光带是CTC或联锁控制台上以红色光带表示轨道区段占用状态的显示。正常红光带表示有列车占用。非列车占用红光带是指无列车时轨道电路异常显示红色占用状态，是常见信号故障，影响进路建立和自动闭塞工作。",
+      "usage_context": "出现非列车占用红光带时须立即登记运统-46，通知工务、电务部门检查处理。故障修复前根据设备管理单位登记的行车限制条件组织行车。",
+      "related_terms": [
+        "GLOSS_轨道电路",
+        "GLOSS_运统46",
+        "GLOSS_灰屏",
+        "GLOSS_分路不良"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370-375条"
+        }
+      ],
+      "scenario_refs": [
+        "TRAIN_OCCUPATION_LOSS",
+        "STATION_RED_LIGHT_OCCUPATION",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "红光带",
+        "轨道电路红光带",
+        "非列车占用红光带"
+      ]
+    },
+    {
+      "term_id": "GLOSS_分路不良",
+      "term": "分路不良",
+      "abbreviation_of": null,
+      "chinese_full": "轨道电路分路不良",
+      "category": "operation",
+      "definition": "分路不良是指轨面因锈蚀、污垢等原因导致轮轨接触电阻过大，列车占用轨道区段时轨道电路不能可靠反映占用的现象。电务部门检测确认后在CTC终端标注，办理进路前须人工确认分路不良区段空闲。",
+      "usage_context": "办理经由分路不良区段的进路前必须确认区段空闲，将分路不良区段道岔单独锁闭，列车未出清前严禁操纵有关道岔。",
+      "related_terms": [
+        "GLOSS_轨道电路",
+        "GLOSS_红光带",
+        "GLOSS_运统46"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第375-376条"
+        }
+      ],
+      "scenario_refs": [
+        "STATION_RED_LIGHT_OCCUPATION"
+      ],
+      "keywords": [
+        "分路不良",
+        "轨道电路分路不良"
+      ]
+    },
+    {
+      "term_id": "GLOSS_占用丢失",
+      "term": "占用丢失",
+      "abbreviation_of": null,
+      "chinese_full": "列车占用丢失",
+      "category": "operation",
+      "definition": "列车占用丢失是指CTC终端上已显示的列车占用光带突然消失，意味着系统失去了对列车位置的追踪。发生占用丢失时，列车调度员应立即通知后续列车停车，不再放行续行列车，并通知电务部门处理。",
+      "usage_context": "占用丢失是严重安全事件，须立即扣停后续列车，确认列车完整到达前方站后方可恢复运行。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_红光带",
+        "GLOSS_轨道电路"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第377条"
+        }
+      ],
+      "scenario_refs": [
+        "TRAIN_OCCUPATION_LOSS",
+        "CTC_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "占用丢失",
+        "列车占用丢失"
+      ]
+    },
+    {
+      "term_id": "GLOSS_隔离模式",
+      "term": "隔离模式",
+      "abbreviation_of": null,
+      "chinese_full": "列控车载设备隔离模式",
+      "category": "operation",
+      "definition": "隔离模式（CTCS-0级）是当列控车载设备完全故障时采用的运行模式，将ATP设备隔离，司机按地面信号显示和调度命令行车。未装备LKJ的动车组在ATP故障时须按隔离模式运行。",
+      "usage_context": "ATP完全故障且不具备机车信号功能时，按调度命令将列控车载设备隔离，按隔离模式运行。",
+      "related_terms": [
+        "GLOSS_ATP",
+        "GLOSS_LKJ",
+        "GLOSS_CTCS"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第359-360条"
+        }
+      ],
+      "scenario_refs": [
+        "TCR_ONBOARD_EQUIPMENT_FAILURE"
+      ],
+      "keywords": [
+        "隔离模式",
+        "隔离模式运行",
+        "列控车载设备隔离"
+      ]
+    },
+    {
+      "term_id": "GLOSS_运统46",
+      "term": "运统-46",
+      "abbreviation_of": null,
+      "chinese_full": "行车设备检查登记簿",
+      "category": "operation",
+      "definition": "《行车设备检查登记簿》（简称运统-46）是记录行车设备故障、检查、维修和签认的法定台账。设备管理单位须在运统-46上登记故障情况、检查结果和放行条件，经签认后方可放行列车。是调度员处置所有设备故障时必须使用的核心文书。",
+      "usage_context": "任何设备故障发生后，列车调度员应立即通知设备管理单位在运统-46内登记。设备管理单位未签认具备放行列车条件时，不得放行列车。故障修复后，设备管理单位销记。",
+      "related_terms": [
+        "GLOSS_签认",
+        "GLOSS_销记",
+        "GLOSS_登记"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "SWITCH_LOSE_INDICATION",
+        "CTC_EQUIPMENT_FAILURE",
+        "STATION_ARRIVAL_SIGNAL_FAILURE",
+        "STATION_DEPARTURE_SIGNAL_FAILURE",
+        "INTERVAL_SIGNAL_FAILURE",
+        "TRAIN_OCCUPATION_LOSS",
+        "STATION_RED_LIGHT_OCCUPATION"
+      ],
+      "keywords": [
+        "运统-46",
+        "行车设备检查登记簿",
+        "登记",
+        "运统46"
+      ]
+    },
+    {
+      "term_id": "GLOSS_调度命令",
+      "term": "调度命令",
+      "abbreviation_of": null,
+      "chinese_full": "调度命令",
+      "category": "operation",
+      "definition": "调度命令是列车调度员向司机、车站等发布的书面行车指令，具有法律效力。在设备故障、非正常行车等情况下，调度命令是列车运行的重要行车凭证。执行一人拟写、双人核对制度。发布方式包括CTC系统下达、GSM-R传送、电话传达等。",
+      "usage_context": "信号机故障不能开放时发布准许越过的调度命令；改按LKJ方式/隔离模式运行时发布调度命令；临时限速时发布限速调度命令。",
+      "related_terms": [
+        "GLOSS_CTC",
+        "GLOSS_行车凭证",
+        "GLOSS_GSMR"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第249-251条"
+        }
+      ],
+      "scenario_refs": [
+        "SWITCH_LOSE_INDICATION",
+        "CTC_EQUIPMENT_FAILURE",
+        "STATION_ARRIVAL_SIGNAL_FAILURE",
+        "STATION_DEPARTURE_SIGNAL_FAILURE",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "调度命令",
+        "发布调度命令",
+        "准许越过的调度命令"
+      ]
+    },
+    {
+      "term_id": "GLOSS_行车凭证",
+      "term": "行车凭证",
+      "abbreviation_of": null,
+      "chinese_full": "行车凭证",
+      "category": "operation",
+      "definition": "行车凭证是列车进入区间或越过信号机的法定凭据。正常情况下为地面信号（或列控车载设备允许信号），非正常情况下可为调度命令、引导信号、路票等。",
+      "usage_context": "出站信号机不能开放时，除按规定交付行车凭证外，对通过列车应预告司机。",
+      "related_terms": [
+        "GLOSS_调度命令",
+        "GLOSS_引导信号"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370-371条"
+        }
+      ],
+      "scenario_refs": [
+        "STATION_DEPARTURE_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "行车凭证",
+        "进入区间的调度命令",
+        "凭证"
+      ]
+    },
+    {
+      "term_id": "GLOSS_签认",
+      "term": "签认",
+      "abbreviation_of": null,
+      "chinese_full": "运统-46签认",
+      "category": "operation",
+      "definition": "签认是设备管理单位在运统-46上签署意见、确认设备状态和放行条件的法定程序。签认内容包括：设备故障情况、是否具备放行列车条件、行车限制条件（如限速值）等。设备管理单位未签认具备放行列车条件时，不得放行列车。",
+      "usage_context": "工务、电务部门须在运统-46上签认'具备放行列车条件'后，方可组织行车。故障修复后须进行销记签认。",
+      "related_terms": [
+        "GLOSS_运统46",
+        "GLOSS_销记"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "SWITCH_LOSE_INDICATION",
+        "CTC_EQUIPMENT_FAILURE",
+        "STATION_ARRIVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "签认",
+        "设备单位签认",
+        "销记"
+      ]
+    },
+    {
+      "term_id": "GLOSS_登销记",
+      "term": "登销记",
+      "abbreviation_of": null,
+      "chinese_full": "设备故障登销记制度",
+      "category": "operation",
+      "definition": "登销记制度是设备故障处置的核心制度：登记（记录故障现象和时间）→检查试验→应急处置→试验确认→销记（故障修复签认）。信号设备应急处理遵循'了解情况→登记→检查试验→应急处理→试验→销记→汇报'的程序。",
+      "usage_context": "设备故障发生后立即在运统-46登记，故障修复后由设备管理单位销记，列车调度员根据销记恢复正常行车。",
+      "related_terms": [
+        "GLOSS_运统46",
+        "GLOSS_签认"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "SWITCH_LOSE_INDICATION",
+        "CTC_EQUIPMENT_FAILURE",
+        "STATION_ARRIVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "登销记",
+        "登记",
+        "销记",
+        "设备登记"
+      ]
+    },
+    {
+      "term_id": "GLOSS_列调",
+      "term": "列调",
+      "abbreviation_of": null,
+      "chinese_full": "列车调度员",
+      "category": "organization",
+      "definition": "列车调度员是高速铁路调度指挥的核心岗位，负责管辖范围内列车运行的组织指挥、进路排列（CTC分散自律模式下）、调度命令发布、设备故障应急处置等。一人拟写命令、双人核对。",
+      "usage_context": "设备故障时列车调度员负责通知设备单位、登记运统-46、发布调度命令、调整运行计划。",
+      "related_terms": [
+        "GLOSS_助调",
+        "GLOSS_调度命令",
+        "GLOSS_CTC",
+        "GLOSS_值班副主任"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "列车调度员",
+        "列调",
+        "调度员"
+      ]
+    },
+    {
+      "term_id": "GLOSS_助调",
+      "term": "助调",
+      "abbreviation_of": null,
+      "chinese_full": "助理调度员",
+      "category": "organization",
+      "definition": "助理调度员是列车调度员的助手，负责配合列车调度员执行调度命令、操作CTC系统排列进路、通知相关岗位、传递运行信息等。执行一人拟写、双人核对制度时与列调配合。",
+      "usage_context": "列调拟写调度命令后助调核对，助调按列调指示通知相关车站和岗位，操纵CTC系统。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_值班副主任"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "助理调度员",
+        "助调"
+      ]
+    },
+    {
+      "term_id": "GLOSS_值班副主任",
+      "term": "值班副主任",
+      "abbreviation_of": null,
+      "chinese_full": "调度所值班副主任",
+      "category": "organization",
+      "definition": "值班副主任是调度所当班最高负责人，负责重大突发事件的上报、跨部门协调、应急处置决策的批准。需开行救援列车、启动热备动车组等重要决策须经值班副主任批准。",
+      "usage_context": "发生设备故障影响行车时，列车调度员应立即报告值班副主任。需开行轨道车、启动热备等须报请值班副主任批准。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_助调",
+        "GLOSS_客调",
+        "GLOSS_机调"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "值班副主任",
+        "值班主任",
+        "报告值班副主任"
+      ]
+    },
+    {
+      "term_id": "GLOSS_客调",
+      "term": "客调",
+      "abbreviation_of": null,
+      "chinese_full": "客运调度员",
+      "category": "organization",
+      "definition": "客运调度员负责客运组织相关的调度工作，包括通报晚点信息、协调车站客运组织、安排旅客换乘/疏散方案等。",
+      "usage_context": "动车组故障导致晚点或需组织旅客换乘时，列车调度员通知客运调度。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_动车调度"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "客运调度",
+        "客调",
+        "高铁客服"
+      ]
+    },
+    {
+      "term_id": "GLOSS_机调",
+      "term": "机调",
+      "abbreviation_of": null,
+      "chinese_full": "动车组司机调度（动车司机调度/机调）",
+      "category": "organization",
+      "definition": "动车组司机调度负责动车组司机的管理和调配。遇司机突发疾病、需要换乘司机等涉及动车组司机人员的应急处置时，须通知动车司机调度。",
+      "usage_context": "司机突发疾病时，列车调度员通知动车组司机调度安排替换司机。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_动车调度"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "DRIVER_ILLNESS_SINGLE"
+      ],
+      "keywords": [
+        "动车司机调度",
+        "机调",
+        "司机调度"
+      ]
+    },
+    {
+      "term_id": "GLOSS_动车调度",
+      "term": "动车调度",
+      "abbreviation_of": null,
+      "chinese_full": "动车（客车）段调度",
+      "category": "organization",
+      "definition": "动车段调度（动车调度）负责动车组车辆的管理和调配，包括安排热备动车组、替换随车机械师等。",
+      "usage_context": "需启用热备动车组或替换随车机械师时，通知动车调度。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_客调",
+        "GLOSS_热备动车组"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "HOT_STANDBY_EMU",
+        "MECHANIC_ILLNESS"
+      ],
+      "keywords": [
+        "动车调度",
+        "动调"
+      ]
+    },
+    {
+      "term_id": "GLOSS_随车机械师",
+      "term": "随车机械师",
+      "abbreviation_of": null,
+      "chinese_full": "动车组随车机械师",
+      "category": "organization",
+      "definition": "随车机械师是动车组上负责车辆技术状态的专职人员，听从司机指挥。负责途中车辆故障检查处理、下车检查、登顶作业、走行部确认等。随车机械师突发疾病不能值乘时须安排替换。",
+      "usage_context": "动车组途中发生车辆故障时，随车机械师按规定程序下车检查并在司机手帐签认。需登顶处理时须确认接触网停电和接地。",
+      "related_terms": [
+        "GLOSS_司机",
+        "GLOSS_动车调度"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "MECHANIC_ILLNESS",
+        "LOCOMOTIVE_RESCUE"
+      ],
+      "keywords": [
+        "随车机械师",
+        "机械师",
+        "车辆机械师"
+      ]
+    },
+    {
+      "term_id": "GLOSS_电务",
+      "term": "电务",
+      "abbreviation_of": null,
+      "chinese_full": "电务部门",
+      "category": "organization",
+      "definition": "电务部门是负责信号设备、通信设备、CTC/CTCS系统维护管理的专业部门。信号设备故障时电务部门须在运统-46登记、检查处理、签认后销记。",
+      "usage_context": "CTC故障、信号机故障、道岔失去表示、轨道电路红光带等信号设备故障均须通知电务部门处理。",
+      "related_terms": [
+        "GLOSS_工务",
+        "GLOSS_供电",
+        "GLOSS_运统46"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "SWITCH_LOSE_INDICATION",
+        "TRAIN_OCCUPATION_LOSS"
+      ],
+      "keywords": [
+        "电务",
+        "电务部门",
+        "电务段"
+      ]
+    },
+    {
+      "term_id": "GLOSS_工务",
+      "term": "工务",
+      "abbreviation_of": null,
+      "chinese_full": "工务部门",
+      "category": "organization",
+      "definition": "工务部门是负责铁路线路、桥梁、隧道等基础设施维护管理的专业部门。轨道电路红光带、晃车、线路异常等须通知工务部门检查处理并在运统-46登记签认。",
+      "usage_context": "轨道电路非列车占用红光带时，工务部门须与电务部门协同检查。晃车时工务部门立即上道检查线路状态。",
+      "related_terms": [
+        "GLOSS_电务",
+        "GLOSS_运统46"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第370条"
+        }
+      ],
+      "scenario_refs": [
+        "TRAIN_OCCUPATION_LOSS",
+        "SWITCH_LOSE_INDICATION"
+      ],
+      "keywords": [
+        "工务",
+        "工务部门",
+        "工务段"
+      ]
+    },
+    {
+      "term_id": "GLOSS_供电",
+      "term": "供电",
+      "abbreviation_of": null,
+      "chinese_full": "牵引供电部门",
+      "category": "organization",
+      "definition": "牵引供电部门负责接触网、变电所等牵引供电设备的维护管理。接触网故障、停电、挂有异物等须通知供电调度和供电部门处理。",
+      "usage_context": "接触网停电时列车调度员通知供电调度确认原因。接触网上挂有异物时通知供电部门安排处理。",
+      "related_terms": [
+        "GLOSS_接触网",
+        "GLOSS_受电弓"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "供电",
+        "牵引供电",
+        "供电调度",
+        "供电部门"
+      ]
+    },
+    {
+      "term_id": "GLOSS_接触网",
+      "term": "接触网",
+      "abbreviation_of": null,
+      "chinese_full": "接触网",
+      "category": "equipment",
+      "definition": "接触网是沿铁路线架设的架空输电线路，为动车组提供电能。标称电压25kV。接触网故障分为跳闸停电、断线、挂有异物、绝缘子闪络等。接触网停电时列车须立即降弓停车。",
+      "usage_context": "接触网停电时司机断开主断路器降弓停车。接触网上挂有异物需停电后登顶处理。",
+      "related_terms": [
+        "GLOSS_受电弓",
+        "GLOSS_供电",
+        "GLOSS_分相"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "接触网",
+        "接触网故障",
+        "接触网停电",
+        "接触网跳闸"
+      ]
+    },
+    {
+      "term_id": "GLOSS_受电弓",
+      "term": "受电弓",
+      "abbreviation_of": null,
+      "chinese_full": "受电弓",
+      "category": "equipment",
+      "definition": "受电弓是安装在动车组车顶、从接触网获取电能的设备。正常运行时升起受电弓与接触网接触取流。受电弓故障（自动降弓、挂有异物、损坏）时须切除此弓换另一弓运行，必要时登顶处理。",
+      "usage_context": "运行途中自动降弓时立即停车，切除已降受电弓后换弓运行。受电弓挂有异物需停电登顶清除。",
+      "related_terms": [
+        "GLOSS_接触网",
+        "GLOSS_自动降弓",
+        "GLOSS_登顶作业"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "受电弓",
+        "降弓",
+        "换弓",
+        "升弓"
+      ]
+    },
+    {
+      "term_id": "GLOSS_分相",
+      "term": "分相",
+      "abbreviation_of": null,
+      "chinese_full": "接触网分相（无电区）",
+      "category": "equipment",
+      "definition": "接触网分相是为隔离不同相位的电源而设置的电气绝缘区段，此区段接触网无电。动车组通过分相区时需断开主断路器惰性通过（自动过分相）或手动操作。列车停在分相无电区时需采取特殊救援方案。",
+      "usage_context": "列车停在分相区内时，由列车调度、供电调度、动车司机调度共同确定采用换弓、退行闯分相、送电或开行救援列车等方案。",
+      "related_terms": [
+        "GLOSS_接触网",
+        "GLOSS_受电弓",
+        "GLOSS_自动过分相"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "POWER_GAP_STALL"
+      ],
+      "keywords": [
+        "分相",
+        "无电区",
+        "接触网分相",
+        "分相无电区"
+      ]
+    },
+    {
+      "term_id": "GLOSS_热备动车组",
+      "term": "热备动车组",
+      "abbreviation_of": null,
+      "chinese_full": "热备动车组",
+      "category": "operation",
+      "definition": "热备动车组是处于整备待发状态的备用动车组，可在动车组故障时迅速出动接续运行。热备动车组定员少于故障动车组实际人数时应进行旅客换乘分流。",
+      "usage_context": "动车组故障不能继续运行时优先组织动车组救援，其次启用热备动车组。启用热备动车组须发布调度命令。",
+      "related_terms": [
+        "GLOSS_动车调度",
+        "GLOSS_调度命令",
+        "GLOSS_救援列车"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "HOT_STANDBY_EMU",
+        "EMU_RESCUE_EMU",
+        "LOCOMOTIVE_RESCUE",
+        "EMU_FAULT_TRANSFER"
+      ],
+      "keywords": [
+        "热备",
+        "热备动车组",
+        "启用热备",
+        "热备车底"
+      ]
+    },
+    {
+      "term_id": "GLOSS_登顶作业",
+      "term": "登顶作业",
+      "abbreviation_of": null,
+      "chinese_full": "登车顶作业",
+      "category": "operation",
+      "definition": "登顶作业是随车机械师登上动车组车顶进行设备检查处理的作业。登顶前必须确认接触网已停电、列车已接地放电、邻线已限速或封锁。随车机械师用验电器确认停电后挂接地杆方可登顶。",
+      "usage_context": "受电弓刮弓损坏严重需登顶处理、接触网异物需登顶清除时，须按规定办理停电和登顶手续。",
+      "related_terms": [
+        "GLOSS_受电弓",
+        "GLOSS_接触网",
+        "GLOSS_随车机械师"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [],
+      "keywords": [
+        "登顶",
+        "登车顶",
+        "登顶作业",
+        "登顶检查"
+      ]
+    },
+    {
+      "term_id": "GLOSS_天窗",
+      "term": "天窗",
+      "abbreviation_of": null,
+      "chinese_full": "综合维修天窗",
+      "category": "operation",
+      "definition": "天窗是列车运行图中预留的用于设备维修、施工的固定时间段。高铁维修天窗一般为夜间（0:00-4:00），基础设施实行天窗修制度，优先采用综合维修模式。",
+      "usage_context": "设备检修应优先在天窗时间内进行。非天窗时间的紧急抢修须经调度所值班主任批准。",
+      "related_terms": [],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第18条"
+        }
+      ],
+      "scenario_refs": [],
+      "keywords": [
+        "天窗",
+        "维修天窗",
+        "天窗时间",
+        "天窗修"
+      ]
+    },
+    {
+      "term_id": "GLOSS_扣停",
+      "term": "扣停",
+      "abbreviation_of": null,
+      "chinese_full": "扣停列车",
+      "category": "operation",
+      "definition": "扣停是指列车调度员下达命令使列车在指定地点立即停车的应急处置操作。发生设备故障危及行车安全时，列车调度员须立即扣停已进入和即将进入相关区间的列车。",
+      "usage_context": "CTC设备全站灰屏时立即扣停已进入区间列车；道岔失去表示时扣停相关进路列车。扣停后不再向关系区间放行列车。",
+      "related_terms": [
+        "GLOSS_列调",
+        "GLOSS_调度命令"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第369条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "SWITCH_LOSE_INDICATION",
+        "TRAIN_OCCUPATION_LOSS",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "扣停",
+        "立即停车",
+        "不再放行"
+      ]
+    },
+    {
+      "term_id": "GLOSS_站间组织行车",
+      "term": "站间组织行车",
+      "abbreviation_of": null,
+      "chinese_full": "按站间组织行车",
+      "category": "operation",
+      "definition": "站间组织行车是自动闭塞故障时采取的降级行车方式，以两站之间为一个行车区间，前列完整到达前方站后后列方可进入区间。是设备故障后保障安全的基本行车组织方式。",
+      "usage_context": "CTC设备不能正确显示列车占用状态且故障修复前，区间空闲后按站间组织行车。区间通过信号机故障修复前亦按站间组织行车。",
+      "related_terms": [
+        "GLOSS_闭塞",
+        "GLOSS_自动闭塞",
+        "GLOSS_站间闭塞"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第369条"
+        },
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第374条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "站间组织",
+        "按站间组织行车",
+        "站间行车"
+      ]
+    },
+    {
+      "term_id": "GLOSS_逐列恢复",
+      "term": "逐列恢复运行",
+      "abbreviation_of": null,
+      "chinese_full": "逐列确认恢复运行",
+      "category": "operation",
+      "definition": "逐列恢复运行是设备故障后恢复行车的安全程序：列车调度员确认前列已完整到达前方站后，方可通知后列恢复运行。确保区间内仅有一列车运行。",
+      "usage_context": "CTC设备不能正确显示列车占用状态时，对已进入区间的列车逐列恢复运行，后列确认前列完整到达前方站后方可恢复。",
+      "related_terms": [
+        "GLOSS_站间组织行车",
+        "GLOSS_扣停"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第369条"
+        }
+      ],
+      "scenario_refs": [
+        "CTC_EQUIPMENT_FAILURE",
+        "INTERVAL_SIGNAL_FAILURE"
+      ],
+      "keywords": [
+        "逐列恢复",
+        "逐列运行",
+        "确认前列完整到达"
+      ]
+    },
+    {
+      "term_id": "GLOSS_封锁区间",
+      "term": "封锁区间",
+      "abbreviation_of": null,
+      "chinese_full": "封锁区间",
+      "category": "operation",
+      "definition": "封锁区间是通过调度命令将某区间封闭、禁止列车进入的应急处置措施。遇线路上有危及行车安全的障碍、需上道抢修、救援等情况时封锁区间。封锁后任何列车不得进入该区间。",
+      "usage_context": "设备故障需上道检查时本线封锁、邻线限速160km/h。封锁区间后开行救援列车须发布调度命令。",
+      "related_terms": [
+        "GLOSS_调度命令",
+        "GLOSS_扣停"
+      ],
+      "regulation_refs": [],
+      "scenario_refs": [
+        "LOCOMOTIVE_RESCUE"
+      ],
+      "keywords": [
+        "封锁",
+        "封锁区间",
+        "区间封锁",
+        "本线封锁"
+      ]
+    },
+    {
+      "term_id": "GLOSS_大风限速",
+      "term": "大风限速",
+      "abbreviation_of": null,
+      "chinese_full": "大风天气限速",
+      "category": "operation",
+      "definition": "遇大风天气时，根据风速等级对列车实施限速运行。防灾安全监控系统监测风速超限时自动报警，列车调度员根据报警信息发布限速调度命令。一般：风速15m/s时限速200km/h，20m/s时限速120km/h，25m/s时禁止进入区间。",
+      "usage_context": "接到大风报警信息后，列车调度员及时向相关列车发布限速调度命令。司机接到命令后确认大风地点限速运行。",
+      "related_terms": [
+        "GLOSS_调度命令",
+        "GLOSS_防灾系统"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第342条"
+        }
+      ],
+      "scenario_refs": [
+        "WIND_SPEED_LIMIT"
+      ],
+      "keywords": [
+        "大风",
+        "风速",
+        "限速",
+        "大风限速"
+      ]
+    },
+    {
+      "term_id": "GLOSS_冰雪天气",
+      "term": "冰雪天气",
+      "abbreviation_of": null,
+      "chinese_full": "冰雪天气行车",
+      "category": "operation",
+      "definition": "遇降雪、冰冻等冰雪天气时，根据降雪量和接触网覆冰情况采取限速、热滑融冰、道岔融雪等措施。降雪量达到限速条件时发布限速命令，接触网覆冰时组织热滑列车融冰。",
+      "usage_context": "降雪时启动道岔融雪装置，接触网覆冰时组织热滑融冰。降雪量超限时按冰雪天气限速表限速运行。",
+      "related_terms": [
+        "GLOSS_接触网",
+        "GLOSS_道岔融雪",
+        "GLOSS_热滑融冰"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第348-350条"
+        }
+      ],
+      "scenario_refs": [
+        "ICE_SNOW_WEATHER_TRAIN"
+      ],
+      "keywords": [
+        "冰雪",
+        "降雪",
+        "冰冻",
+        "覆冰"
+      ]
+    },
+    {
+      "term_id": "GLOSS_地震报警",
+      "term": "地震报警",
+      "abbreviation_of": null,
+      "chinese_full": "地震监测报警",
+      "category": "operation",
+      "definition": "高铁沿线设地震监测系统，地震发生时自动报警。根据地震震级和影响范围分级响应，Ⅰ级（≥6.0级）需全线检查确认后方可恢复，Ⅱ级（5.0-5.9级）限速160km/h运行至前方站后检查。",
+      "usage_context": "地震监测报警后，列车调度员立即扣停影响范围内列车，根据震级等级采取相应处置措施。",
+      "related_terms": [
+        "GLOSS_扣停",
+        "GLOSS_防灾系统"
+      ],
+      "regulation_refs": [
+        {
+          "doc": "技规",
+          "part": "高速铁路部分",
+          "article": "第355-356条"
+        }
+      ],
+      "scenario_refs": [
+        "EARTHQUAKE_WARNING"
+      ],
+      "keywords": [
+        "地震",
+        "地震报警",
+        "地震监测",
+        "震级"
+      ]
+    }
+  ]
+}

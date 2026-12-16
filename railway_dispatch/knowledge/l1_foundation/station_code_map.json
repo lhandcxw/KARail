@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "version": "1.0",
+    "total": 13,
+    "line": "京广高铁北京西→安阳东段",
+    "description": "车站名称与三字码双向映射表，用于L1自然语言提取时的位置标准化",
+    "last_updated": "2026-07-16"
+  },
+  "stations": [
+    {
+      "code": "BJX",
+      "name": "北京西",
+      "aliases": [
+        "北京西站"
+      ],
+      "order": 1,
+      "node_type": "station"
+    },
+    {
+      "code": "DJK",
+      "name": "杜家坎线路所",
+      "aliases": [
+        "杜家坎"
+      ],
+      "order": 2,
+      "node_type": "line_post"
+    },
+    {
+      "code": "ZBD",
+      "name": "涿州东",
+      "aliases": [
+        "涿州东站"
+      ],
+      "order": 3,
+      "node_type": "station"
+    },
+    {
+      "code": "GBD",
+      "name": "高碑店东",
+      "aliases": [
+        "高碑店东站"
+      ],
+      "order": 4,
+      "node_type": "station"
+    },
+    {
+      "code": "XSD",
+      "name": "徐水东",
+      "aliases": [
+        "徐水东站"
+      ],
+      "order": 5,
+      "node_type": "station"
+    },
+    {
+      "code": "BDD",
+      "name": "保定东",
+      "aliases": [
+        "保定东站"
+      ],
+      "order": 6,
+      "node_type": "station"
+    },
+    {
+      "code": "DZD",
+      "name": "定州东",
+      "aliases": [
+        "定州东站"
+      ],
+      "order": 7,
+      "node_type": "station"
+    },
+    {
+      "code": "ZDJ",
+      "name": "正定机场",
+      "aliases": [
+        "正定机场站"
+      ],
+      "order": 8,
+      "node_type": "station"
+    },
+    {
+      "code": "SJP",
+      "name": "石家庄",
+      "aliases": [
+        "石家庄站"
+      ],
+      "order": 9,
+      "node_type": "station"
+    },
+    {
+      "code": "GYX",
+      "name": "高邑西",
+      "aliases": [
+        "高邑西站"
+      ],
+      "order": 10,
+      "node_type": "station"
+    },
+    {
+      "code": "XTD",
+      "name": "邢台东",
+      "aliases": [
+        "邢台东站"
+      ],
+      "order": 11,
+      "node_type": "station"
+    },
+    {
+      "code": "HDD",
+      "name": "邯郸东",
+      "aliases": [
+        "邯郸东站"
+      ],
+      "order": 12,
+      "node_type": "station"
+    },
+    {
+      "code": "AYD",
+      "name": "安阳东",
+      "aliases": [
+        "安阳东站"
+      ],
+      "order": 13,
+      "node_type": "station"
+    }
+  ],
+  "code_to_name": {
+    "BJX": "北京西",
+    "DJK": "杜家坎线路所",
+    "ZBD": "涿州东",
+    "GBD": "高碑店东",
+    "XSD": "徐水东",
+    "BDD": "保定东",
+    "DZD": "定州东",
+    "ZDJ": "正定机场",
+    "SJP": "石家庄",
+    "GYX": "高邑西",
+    "XTD": "邢台东",
+    "HDD": "邯郸东",
+    "AYD": "安阳东"
+  },
+  "name_to_code": {
+    "北京西": "BJX",
+    "杜家坎线路所": "DJK",
+    "涿州东": "ZBD",
+    "高碑店东": "GBD",
+    "徐水东": "XSD",
+    "保定东": "BDD",
+    "定州东": "DZD",
+    "正定机场": "ZDJ",
+    "石家庄": "SJP",
+    "高邑西": "GYX",
+    "邢台东": "XTD",
+    "邯郸东": "HDD",
+    "安阳东": "AYD"
+  }
+}

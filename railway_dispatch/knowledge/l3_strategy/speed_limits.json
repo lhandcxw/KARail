@@ -1,0 +1,1711 @@
+{
+  "meta": {
+    "version": "1.0",
+    "description": "高铁限速知识库 — 完整的高铁限速场景、限速值、条件和法规依据速查表",
+    "source": "15高铁各种限速情况2015.8.1 (1).xls",
+    "total_scenes": 50,
+    "total_entries": 100,
+    "last_updated": "2026-05-19"
+  },
+  "speed_limits": [
+    {
+      "scene_id": "SPEED_1",
+      "scene_name": "区间会车",
+      "category": "救援限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第289条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "在动车组列车运行时段内，特殊情况需开行路用、救援列车（利用动车组、单机担当救援时除外）时，邻线会车范围内运行的动车组列车限速160 km/h运行。",
+          "limit_method": "口头通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "动车组运行本线",
+          "limit_range": "会车范围",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-289条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_2",
+      "scene_name": "下车处理",
+      "category": "邻线限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第296条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车在区间停车需下车处理时。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "列车停车位置前后各1 km确定",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-296条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_3",
+      "scene_name": "救援",
+      "category": "救援限速",
+      "regulation_refs": [],
+      "sub_entries": [
+        {
+          "condition": "利用机车或动车组救援，连挂作业时邻线限速",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "列车停车位置前后各1km确定",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-441、451条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_4",
+      "scene_name": "250m曲线",
+      "category": "线路条件限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第299条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组一般情况下不得通过半径小于250 m的曲线，通过曲线半径为250 m曲线时",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "15 km/h",
+            "value_kmh": 15.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-299条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_5",
+      "scene_name": "隔离模式",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第298条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组列车按隔离模式运行时，运行速度不超过40 km/h。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40 km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-298条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_6",
+      "scene_name": "未装备LKJ\nCTCS-0/1级区段",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第300条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "当未装备LKJ的动车组列车在CTCS-0/1级区段按机车信号模式运行时，列车按地面信号机显示运行，限速值为80 km/h。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "80 km/h",
+            "value_kmh": 80.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-300条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_7",
+      "scene_name": "调车作业",
+      "category": "调车限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第314条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "在空线上牵引运行时，不准超过40 km/h",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40 km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-314条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_8",
+      "scene_name": "施工\n线间距不足6.5m",
+      "category": "施工限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第328条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "在线间距不足6.5 m地段施工维修而邻线行车时，邻线列车应限速。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "施工计划提报",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-328条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_9",
+      "scene_name": "上道检查\n处理故障",
+      "category": "邻线限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第341条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "需在双线区间的一线上道检查、处理设备故障时，本线应封锁、邻线列车限速。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "设备管理单位登记",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-341条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_10",
+      "scene_name": "LKJ报警、制动速度",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第90条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "装备在动车组上的LKJ设备应按高于线路允许速度2 km/h报警、5 km/h常用制动、10 km/h紧急制动设置模式曲线。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "2、5、10km/h",
+            "value_kmh": 10.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-90条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_11",
+      "scene_name": "CTCS-2/3报警、制动速度",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第92条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "运行速度250 km/h及以下时，完全监控模式下CTCS-2／CTCS-3级列控车载设备应按高于线路允许速度2 km/h报警、5 km/h常用制动、10 km/h紧急制动设置模式曲线。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "2、5、10km/h",
+            "value_kmh": 10.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-92条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_12",
+      "scene_name": "引导模式(CTCS2/3)",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第98条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "引导模式是在进站或出站建立引导进路后，列控车载设备按照最高限速40 km/h控车的模式。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-98条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_13",
+      "scene_name": "目视行车模式(CTCS2/3)",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第98条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "目视行车模式是司机控车的固定限速模式，限速值为40 km/h。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-98条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_14",
+      "scene_name": "调车模式(CTCS2/3)",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第98条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "调车模式是动车组进行调车作业的固定限速模式，限速值为40 km/h。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-98条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_15",
+      "scene_name": "部分监控模式(CTCS2 )",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第100条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "在部分监控模式下，限速值为45 km/h。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "45km/h",
+            "value_kmh": 45.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-100条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_16",
+      "scene_name": "机车信号模式(CTCS3)",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第101条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "机车信号模式是装备CTCS-3级列控车载设备的动车组在CTCS-0/1级区段运行时使用的模式,列控车载设备转为最高限速80 km/h,按地面信号显示运行。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "80 km/h",
+            "value_kmh": 80.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-101条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_17",
+      "scene_name": "推进",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第297条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "30 km/h",
+            "value_kmh": 30.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-297条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_18",
+      "scene_name": "退行",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第297条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "15km/h",
+            "value_kmh": 15.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-297条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_19",
+      "scene_name": "接入站内尽头线，自进入该线起",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第297条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "30 km/h",
+            "value_kmh": 30.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-297条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_20",
+      "scene_name": "低于45 km/h且需设列控",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第310条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "低于45 km/h的限速按45 km/h设置。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "实际限速值",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-310条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_21",
+      "scene_name": "列控设置不成功",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第313条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "对装备LKJ的动车组列车，司机在出乘前已收到该限速的运行揭示调度命令时，司机按运行揭示调度命令和LKJ设置控制列车运行速度，通过限速地段",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "实际限速值",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-313条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_22",
+      "scene_name": "列控设置不成功",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第313条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "对装备LKJ的动车组列车，司机在出乘前未收到该限速的运行揭示调度命令时，发布限速调度命令（最高不超过40 km/h），司机按限速调度命令人工控制列车通过限速地段。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40 km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-313条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_23",
+      "scene_name": "列控设置不成功",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第313条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "对未装备LKJ的动车组列车，发布限速调度命令（最高不超过40 km/h）司机按限速调度命令人工控制列车通过限速地段。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "40 km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-313条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_24",
+      "scene_name": "大风报警",
+      "category": "大风限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第343条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "风速不大于15 m/s时正常速度运行",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-343条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_25",
+      "scene_name": "大风报警\n动车组通过高站台",
+      "category": "大风限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第343条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "环境风速不大于15m/s",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "站台区段",
+          "limit_range": "站台区段",
+          "speed_value": {
+            "raw": "80 km/h",
+            "value_kmh": 80.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-343条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_26",
+      "scene_name": "大风报警\n（风监测子系统故障，工务提供天气预报）",
+      "category": "大风限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第344条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "最大风速达7级时",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "报警区段",
+          "limit_range": "报警区段",
+          "speed_value": {
+            "raw": "300 km/h",
+            "value_kmh": 300.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-344条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_27",
+      "scene_name": "风监测子系统“禁止运行”报警信息解除",
+      "category": "接触网分相限速",
+      "regulation_refs": [
+        {
+          "doc": "行细",
+          "article": "第38条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车调度员要及时与司机联系，对于报警监测点范围内扣停的列车及后续进入该监测点范围的首列列车，列车调度员均须发布限速40km/h（越过接触网分相困难时，可按不超过80km/h的速度越过分相）的调度命令。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "监测点范围内扣停列车",
+          "limit_range": "为列车停车位置至监测点终止里程（监测点范围内有多列列车时，后行列车的限速里程为本列车停车位置至前行列车停车位置）",
+          "speed_value": {
+            "raw": "40km/h（越过接触网分相困难时，可按不超过80km/h的速度越过分相）",
+            "value_kmh": 40.0,
+            "is_range": true,
+            "value_max": 80.0,
+            "note": "越过接触网分相困难时，可按不超过80km/h的速度越过分相"
+          },
+          "basis": "行细-38条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_28",
+      "scene_name": "雨量报警",
+      "category": "降雨限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第347条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "遇有降雨天气，重点防洪地段1 h降雨量达到45 mm及以上时",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "报警区段",
+          "limit_range": "报警区段",
+          "speed_value": {
+            "raw": "120 km/h",
+            "value_kmh": 120.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-347条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_29",
+      "scene_name": "冰雪天气",
+      "category": "冰雪限速",
+      "regulation_refs": [
+        {
+          "doc": "行细",
+          "article": "第37条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "当运行区段降中雪及以上或积雪覆盖轨枕板或道砟面时.（中雪、大雪、暴雪的界定，以气象部门公布或观测为准）。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "降雪区段",
+          "limit_range": "设备单位登记无砟轨道降雪区段",
+          "speed_value": {
+            "raw": "200km",
+            "value_kmh": 200.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "行细-37条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_30",
+      "scene_name": "异物侵限报警",
+      "category": "异物侵限限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第351条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "设备管理单位检查人员到达报警点前，列调通过视频监控系统查看现场无异状时，并确认报警地点次一个闭塞分区空闲后。",
+          "limit_method": "口头通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "报警区段",
+          "limit_range": "报警点所在闭塞分区",
+          "speed_value": {
+            "raw": "40 km/h(动车组)",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": "动车组"
+          },
+          "basis": "新技规-351条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_31",
+      "scene_name": "异物侵限系统故障",
+      "category": "异物侵限限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第353条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "异物侵限子系统故障未修复前，设备管理单位看守人员未到达异物侵限监测点前",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "报警区段",
+          "limit_range": "报警点所在闭塞分区",
+          "speed_value": {
+            "raw": "120 km/h",
+            "value_kmh": 120.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-353条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_32",
+      "scene_name": "接触网跳闸",
+      "category": "接触网分相限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第386条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "接触网跳闸重合或送电成功，原因不明时",
+          "limit_method": "调度口头指示",
+          "ctcs_limit_set": "是",
+          "line_scope": "本线及邻线首列",
+          "limit_range": "故障标定装置指示地点前后各2 km",
+          "speed_value": {
+            "raw": "80 km/h",
+            "value_kmh": 80.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-386条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_33",
+      "scene_name": "接触网挂异物",
+      "category": "异物侵限限速",
+      "regulation_refs": [],
+      "sub_entries": [
+        {
+          "condition": "本线接触网挂有异物，不影响行车，正常行车方式通过",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-388、389条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_34",
+      "scene_name": "受电弓挂异物及自动降弓",
+      "category": "异物侵限限速",
+      "regulation_refs": [],
+      "sub_entries": [
+        {
+          "condition": "下车检查",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "本列停车地点前后各加1 km确定",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-392、397条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_35",
+      "scene_name": "自动降弓",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第399条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "自动降弓列车经检查处理恢复运行后，本线尚未经过该地点的首列列车限速运行。",
+          "limit_method": "口头指示",
+          "ctcs_limit_set": "是",
+          "line_scope": "本线后续首列",
+          "limit_range": "司机汇报故障地点前后各2 km确定",
+          "speed_value": {
+            "raw": "80 km/h",
+            "value_kmh": 80.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-399条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_36",
+      "scene_name": "空调失效打开车门",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第403条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "打开部分车门",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "60 km/h",
+            "value_kmh": 60.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-403条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_37",
+      "scene_name": "空气弹簧故障",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第407条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "CRH2/CRH380A/AL型动车组空气弹簧故障时",
+          "limit_method": "随车机械师通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "120 km/h",
+            "value_kmh": 120.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-407条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_38",
+      "scene_name": "车厢密封失效",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第407条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组车窗玻璃破损导致车厢密封失效时",
+          "limit_method": "列车长或随车机械师通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-407条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_39",
+      "scene_name": "非动车组\n空气弹簧故障",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第408条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组以外的旅客列车空气弹簧故障时",
+          "limit_method": "车辆乘务员通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "120 km/h",
+            "value_kmh": 120.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-408条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_40",
+      "scene_name": "非动车组\n更换15号车钩",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第408条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "采用密接式车钩的旅客列车，在运行途中因故障更换15号过渡车钩后。",
+          "limit_method": "车辆乘务员通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "140 km/h",
+            "value_kmh": 140.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-408条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_41",
+      "scene_name": "非动车组\n单管供风",
+      "category": "其他限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第408条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "旅客列车在区间发生故障需双管改单管供风时，限速运行至前方站内进行双管改单管作业。",
+          "limit_method": "车辆乘务员通知",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "本列当前位置至前方站",
+          "speed_value": {
+            "raw": "120 km/h",
+            "value_kmh": 120.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-408条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_42",
+      "scene_name": "反方向行车",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第411条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "在CTCS-3级区段， CTCS-3级列控系统",
+          "limit_method": "列控系统最高允许速度",
+          "ctcs_limit_set": "是",
+          "line_scope": "反向区段",
+          "limit_range": "本列",
+          "speed_value": {
+            "raw": "300 km/h",
+            "value_kmh": 300.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-411条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_43",
+      "scene_name": "区间退行",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第415条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "列车必须在区间退行时 \n（退行时为隔离模式）",
+          "limit_method": "司机自控",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "退行距离内（司机提出）",
+          "speed_value": {
+            "raw": "15 km/h",
+            "value_kmh": 15.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-415条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_44",
+      "scene_name": "退行至站内",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第415条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组列车若需退行至站内 \n（退行时为隔离模式）",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "列车停车位置至后方站（含）",
+          "speed_value": {
+            "raw": "15 km/h",
+            "value_kmh": 15.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-415条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_45",
+      "scene_name": "返回后方站",
+      "category": "列控模式限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第416条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "动车组列车在区间须返回后方站时（在运行方向（折返）前端操作改按隔离模式返回）。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "本列",
+          "limit_range": "列车停车位置至后方站（含）",
+          "speed_value": {
+            "raw": "40 km/h",
+            "value_kmh": 40.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规-416条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_46",
+      "scene_name": "晃车",
+      "category": "晃车限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第423条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "晃车时列车运行速度为160 km/h以下时， 立即通知已进入区间的后续列车停车。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规- 423条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_47",
+      "scene_name": "列车停于\n分相无电区",
+      "category": "救援限速",
+      "regulation_refs": [
+        {
+          "doc": "技规（高铁）",
+          "article": "第427条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "电力机车牵引的列车和动车组列车停在接触网分相无电区不能继续运行请求救援时。",
+          "limit_method": "调度命令",
+          "ctcs_limit_set": "是",
+          "line_scope": "邻线",
+          "limit_range": "停车地点前后各加1km确定",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "新技规- 427条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_48",
+      "scene_name": "碰撞异物",
+      "category": "异物侵限限速",
+      "regulation_refs": [
+        {
+          "doc": "行细",
+          "article": "第39条"
+        }
+      ],
+      "sub_entries": [
+        {
+          "condition": "下车检查",
+          "limit_method": "口头指示",
+          "ctcs_limit_set": "否",
+          "line_scope": "邻线",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "行细- 39条"
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_49",
+      "scene_name": "轮轨硌痕",
+      "category": "晃车限速",
+      "regulation_refs": [],
+      "sub_entries": [
+        {
+          "condition": "动车组运行途中发生车体抖动、异响等情况，经停车后随车机械师检查发现轮对存在硌痕时，当硌痕不超过限度时继续监控运行。",
+          "limit_method": "自动适用",
+          "ctcs_limit_set": "否",
+          "line_scope": "",
+          "limit_range": "",
+          "speed_value": {
+            "raw": "",
+            "value_kmh": null,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": ""
+        }
+      ]
+    },
+    {
+      "scene_id": "SPEED_50",
+      "scene_name": "高速铁路发现闲杂人员",
+      "category": "其他限速",
+      "regulation_refs": [],
+      "sub_entries": [
+        {
+          "condition": "司机发现护网内由闲杂人员时，应立即采取减速或停车措施",
+          "limit_method": "口头指示",
+          "ctcs_limit_set": "是",
+          "line_scope": "本线及邻线",
+          "limit_range": "司机汇报地点前后4km确定",
+          "speed_value": {
+            "raw": "160 km/h",
+            "value_kmh": 160.0,
+            "is_range": false,
+            "value_max": null,
+            "note": null
+          },
+          "basis": "京铁师[2015]336号"
+        }
+      ]
+    }
+  ],
+  "by_category": {
+    "救援限速": [
+      "SPEED_1",
+      "SPEED_3",
+      "SPEED_47"
+    ],
+    "邻线限速": [
+      "SPEED_2",
+      "SPEED_9"
+    ],
+    "线路条件限速": [
+      "SPEED_4"
+    ],
+    "列控模式限速": [
+      "SPEED_5",
+      "SPEED_6",
+      "SPEED_10",
+      "SPEED_11",
+      "SPEED_12",
+      "SPEED_13",
+      "SPEED_14",
+      "SPEED_15",
+      "SPEED_16",
+      "SPEED_17",
+      "SPEED_18",
+      "SPEED_19",
+      "SPEED_20",
+      "SPEED_21",
+      "SPEED_22",
+      "SPEED_23",
+      "SPEED_42",
+      "SPEED_43",
+      "SPEED_44",
+      "SPEED_45"
+    ],
+    "调车限速": [
+      "SPEED_7"
+    ],
+    "施工限速": [
+      "SPEED_8"
+    ],
+    "大风限速": [
+      "SPEED_24",
+      "SPEED_25",
+      "SPEED_26"
+    ],
+    "接触网分相限速": [
+      "SPEED_27",
+      "SPEED_32"
+    ],
+    "降雨限速": [
+      "SPEED_28"
+    ],
+    "冰雪限速": [
+      "SPEED_29"
+    ],
+    "异物侵限限速": [
+      "SPEED_30",
+      "SPEED_31",
+      "SPEED_33",
+      "SPEED_34",
+      "SPEED_48"
+    ],
+    "其他限速": [
+      "SPEED_35",
+      "SPEED_36",
+      "SPEED_37",
+      "SPEED_38",
+      "SPEED_39",
+      "SPEED_40",
+      "SPEED_41",
+      "SPEED_50"
+    ],
+    "晃车限速": [
+      "SPEED_46",
+      "SPEED_49"
+    ]
+  },
+  "by_speed_value": {
+    "160.0": [
+      {
+        "scene_id": "SPEED_1",
+        "scene_name": "区间会车",
+        "condition": "在动车组列车运行时段内，特殊情况需开行路用、救援列车（利用动车组、单机担当救援时除外）时，邻线会车范围内运行的动车组列车限速160 km/h运行。"
+      },
+      {
+        "scene_id": "SPEED_2",
+        "scene_name": "下车处理",
+        "condition": "列车在区间停车需下车处理时。"
+      },
+      {
+        "scene_id": "SPEED_3",
+        "scene_name": "救援",
+        "condition": "利用机车或动车组救援，连挂作业时邻线限速"
+      },
+      {
+        "scene_id": "SPEED_8",
+        "scene_name": "施工\n线间距不足6.5m",
+        "condition": "在线间距不足6.5 m地段施工维修而邻线行车时，邻线列车应限速。"
+      },
+      {
+        "scene_id": "SPEED_9",
+        "scene_name": "上道检查\n处理故障",
+        "condition": "需在双线区间的一线上道检查、处理设备故障时，本线应封锁、邻线列车限速。"
+      },
+      {
+        "scene_id": "SPEED_34",
+        "scene_name": "受电弓挂异物及自动降弓",
+        "condition": "下车检查"
+      },
+      {
+        "scene_id": "SPEED_38",
+        "scene_name": "车厢密封失效",
+        "condition": "动车组车窗玻璃破损导致车厢密封失效时"
+      },
+      {
+        "scene_id": "SPEED_47",
+        "scene_name": "列车停于\n分相无电区",
+        "condition": "电力机车牵引的列车和动车组列车停在接触网分相无电区不能继续运行请求救援时。"
+      },
+      {
+        "scene_id": "SPEED_48",
+        "scene_name": "碰撞异物",
+        "condition": "下车检查"
+      },
+      {
+        "scene_id": "SPEED_50",
+        "scene_name": "高速铁路发现闲杂人员",
+        "condition": "司机发现护网内由闲杂人员时，应立即采取减速或停车措施"
+      }
+    ],
+    "15.0": [
+      {
+        "scene_id": "SPEED_4",
+        "scene_name": "250m曲线",
+        "condition": "动车组一般情况下不得通过半径小于250 m的曲线，通过曲线半径为250 m曲线时"
+      },
+      {
+        "scene_id": "SPEED_18",
+        "scene_name": "退行",
+        "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度"
+      },
+      {
+        "scene_id": "SPEED_43",
+        "scene_name": "区间退行",
+        "condition": "列车必须在区间退行时 \n（退行时为隔离模式）"
+      },
+      {
+        "scene_id": "SPEED_44",
+        "scene_name": "退行至站内",
+        "condition": "动车组列车若需退行至站内 \n（退行时为隔离模式）"
+      }
+    ],
+    "40.0": [
+      {
+        "scene_id": "SPEED_5",
+        "scene_name": "隔离模式",
+        "condition": "动车组列车按隔离模式运行时，运行速度不超过40 km/h。"
+      },
+      {
+        "scene_id": "SPEED_7",
+        "scene_name": "调车作业",
+        "condition": "在空线上牵引运行时，不准超过40 km/h"
+      },
+      {
+        "scene_id": "SPEED_12",
+        "scene_name": "引导模式(CTCS2/3)",
+        "condition": "引导模式是在进站或出站建立引导进路后，列控车载设备按照最高限速40 km/h控车的模式。"
+      },
+      {
+        "scene_id": "SPEED_13",
+        "scene_name": "目视行车模式(CTCS2/3)",
+        "condition": "目视行车模式是司机控车的固定限速模式，限速值为40 km/h。"
+      },
+      {
+        "scene_id": "SPEED_14",
+        "scene_name": "调车模式(CTCS2/3)",
+        "condition": "调车模式是动车组进行调车作业的固定限速模式，限速值为40 km/h。"
+      },
+      {
+        "scene_id": "SPEED_22",
+        "scene_name": "列控设置不成功",
+        "condition": "对装备LKJ的动车组列车，司机在出乘前未收到该限速的运行揭示调度命令时，发布限速调度命令（最高不超过40 km/h），司机按限速调度命令人工控制列车通过限速地段。"
+      },
+      {
+        "scene_id": "SPEED_23",
+        "scene_name": "列控设置不成功",
+        "condition": "对未装备LKJ的动车组列车，发布限速调度命令（最高不超过40 km/h）司机按限速调度命令人工控制列车通过限速地段。"
+      },
+      {
+        "scene_id": "SPEED_27",
+        "scene_name": "风监测子系统“禁止运行”报警信息解除",
+        "condition": "列车调度员要及时与司机联系，对于报警监测点范围内扣停的列车及后续进入该监测点范围的首列列车，列车调度员均须发布限速40km/h（越过接触网分相困难时，可按不超过80km/h的速度越过分相）的调度命令。"
+      },
+      {
+        "scene_id": "SPEED_30",
+        "scene_name": "异物侵限报警",
+        "condition": "设备管理单位检查人员到达报警点前，列调通过视频监控系统查看现场无异状时，并确认报警地点次一个闭塞分区空闲后。"
+      },
+      {
+        "scene_id": "SPEED_45",
+        "scene_name": "返回后方站",
+        "condition": "动车组列车在区间须返回后方站时（在运行方向（折返）前端操作改按隔离模式返回）。"
+      }
+    ],
+    "80.0": [
+      {
+        "scene_id": "SPEED_6",
+        "scene_name": "未装备LKJ\nCTCS-0/1级区段",
+        "condition": "当未装备LKJ的动车组列车在CTCS-0/1级区段按机车信号模式运行时，列车按地面信号机显示运行，限速值为80 km/h。"
+      },
+      {
+        "scene_id": "SPEED_16",
+        "scene_name": "机车信号模式(CTCS3)",
+        "condition": "机车信号模式是装备CTCS-3级列控车载设备的动车组在CTCS-0/1级区段运行时使用的模式,列控车载设备转为最高限速80 km/h,按地面信号显示运行。"
+      },
+      {
+        "scene_id": "SPEED_25",
+        "scene_name": "大风报警\n动车组通过高站台",
+        "condition": "环境风速不大于15m/s"
+      },
+      {
+        "scene_id": "SPEED_32",
+        "scene_name": "接触网跳闸",
+        "condition": "接触网跳闸重合或送电成功，原因不明时"
+      },
+      {
+        "scene_id": "SPEED_35",
+        "scene_name": "自动降弓",
+        "condition": "自动降弓列车经检查处理恢复运行后，本线尚未经过该地点的首列列车限速运行。"
+      }
+    ],
+    "10.0": [
+      {
+        "scene_id": "SPEED_10",
+        "scene_name": "LKJ报警、制动速度",
+        "condition": "装备在动车组上的LKJ设备应按高于线路允许速度2 km/h报警、5 km/h常用制动、10 km/h紧急制动设置模式曲线。"
+      },
+      {
+        "scene_id": "SPEED_11",
+        "scene_name": "CTCS-2/3报警、制动速度",
+        "condition": "运行速度250 km/h及以下时，完全监控模式下CTCS-2／CTCS-3级列控车载设备应按高于线路允许速度2 km/h报警、5 km/h常用制动、10 km/h紧急制动设置模式曲线。"
+      }
+    ],
+    "45.0": [
+      {
+        "scene_id": "SPEED_15",
+        "scene_name": "部分监控模式(CTCS2 )",
+        "condition": "在部分监控模式下，限速值为45 km/h。"
+      }
+    ],
+    "30.0": [
+      {
+        "scene_id": "SPEED_17",
+        "scene_name": "推进",
+        "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度"
+      },
+      {
+        "scene_id": "SPEED_19",
+        "scene_name": "接入站内尽头线，自进入该线起",
+        "condition": "列车（动车组列车按列控车载设备方式行车时除外）运行限制速度"
+      }
+    ],
+    "300.0": [
+      {
+        "scene_id": "SPEED_26",
+        "scene_name": "大风报警\n（风监测子系统故障，工务提供天气预报）",
+        "condition": "最大风速达7级时"
+      },
+      {
+        "scene_id": "SPEED_42",
+        "scene_name": "反方向行车",
+        "condition": "在CTCS-3级区段， CTCS-3级列控系统"
+      }
+    ],
+    "120.0": [
+      {
+        "scene_id": "SPEED_28",
+        "scene_name": "雨量报警",
+        "condition": "遇有降雨天气，重点防洪地段1 h降雨量达到45 mm及以上时"
+      },
+      {
+        "scene_id": "SPEED_31",
+        "scene_name": "异物侵限系统故障",
+        "condition": "异物侵限子系统故障未修复前，设备管理单位看守人员未到达异物侵限监测点前"
+      },
+      {
+        "scene_id": "SPEED_37",
+        "scene_name": "空气弹簧故障",
+        "condition": "CRH2/CRH380A/AL型动车组空气弹簧故障时"
+      },
+      {
+        "scene_id": "SPEED_39",
+        "scene_name": "非动车组\n空气弹簧故障",
+        "condition": "动车组以外的旅客列车空气弹簧故障时"
+      },
+      {
+        "scene_id": "SPEED_41",
+        "scene_name": "非动车组\n单管供风",
+        "condition": "旅客列车在区间发生故障需双管改单管供风时，限速运行至前方站内进行双管改单管作业。"
+      }
+    ],
+    "200.0": [
+      {
+        "scene_id": "SPEED_29",
+        "scene_name": "冰雪天气",
+        "condition": "当运行区段降中雪及以上或积雪覆盖轨枕板或道砟面时.（中雪、大雪、暴雪的界定，以气象部门公布或观测为准）。"
+      }
+    ],
+    "60.0": [
+      {
+        "scene_id": "SPEED_36",
+        "scene_name": "空调失效打开车门",
+        "condition": "打开部分车门"
+      }
+    ],
+    "140.0": [
+      {
+        "scene_id": "SPEED_40",
+        "scene_name": "非动车组\n更换15号车钩",
+        "condition": "采用密接式车钩的旅客列车，在运行途中因故障更换15号过渡车钩后。"
+      }
+    ]
+  }
+}

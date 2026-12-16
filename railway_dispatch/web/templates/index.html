@@ -1,0 +1,738 @@
+{% macro icon(name) -%}<svg class="ui-icon" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><use href="#icon-{{ name }}"></use></svg>{%- endmacro %}
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ product_title }}</title>
+    <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='favicon.svg', v=asset_versions['favicon.svg']) }}">
+    <!-- 基础样式与调度中心主题；全部资源由本机提供 -->
+    <script>
+    // 仅重试只读静态资源，不重放调度请求。最多三次加载。
+    function retryKARailStyle(link) {
+        var attempt = Number(link.dataset.retry || 0);
+        if (attempt >= 2) {
+            link.dataset.failed = 'true';
+            if (window.reportKARailResourceError) window.reportKARailResourceError('样式加载失败', '请检查本机连接后刷新页面。');
+            return;
+        }
+        var original = link.dataset.original || link.getAttribute('href');
+        link.dataset.original = original;
+        link.dataset.retry = String(attempt + 1);
+        setTimeout(function() { link.href = original + (original.indexOf('?') >= 0 ? '&' : '?') + 'retry=' + (attempt + 1); }, 1000 * (attempt + 1));
+    }
+    </script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css', v=asset_versions['style.css']) }}" onerror="retryKARailStyle(this)">
+    <link rel="stylesheet" href="{{ url_for('static', filename='railway_workbench.css', v=asset_versions['railway_workbench.css']) }}" onerror="retryKARailStyle(this)">
+</head>
+<body>
+    <svg class="icon-definitions" width="0" height="0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><symbol id="icon-train" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="17" rx="5"/><path d="M5 10h14M8 22l2-3m6 0 2 3M8 6h8"/><path d="M8 15h.01M16 15h.01"/></symbol><symbol id="icon-station" viewBox="0 0 24 24"><path d="M3 21V9l9-6 9 6v12M2 21h20M8 21v-7h8v7M8 9h.01M16 9h.01"/></symbol><symbol id="icon-route" viewBox="0 0 24 24"><circle cx="5" cy="5" r="3"/><circle cx="19" cy="19" r="3"/><path d="M8 5h9a4 4 0 0 1 0 8H7a4 4 0 0 0 0 8h9"/></symbol><symbol id="icon-dispatch" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/><circle cx="8" cy="5" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="10" cy="19" r="2"/></symbol><symbol id="icon-compare" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16V9m5 7V5m5 11v-5"/></symbol><symbol id="icon-workflow" viewBox="0 0 24 24"><rect x="2" y="3" width="6" height="6" rx="1"/><rect x="16" y="15" width="6" height="6" rx="1"/><path d="M8 6h11v9M5 9v9h11"/></symbol><symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol><symbol id="icon-warning" viewBox="0 0 24 24"><path d="m12 3 10 18H2L12 3Z"/><path d="M12 9v5m0 3h.01"/></symbol><symbol id="icon-speed" viewBox="0 0 24 24"><path d="M3 18a9 9 0 1 1 18 0M12 15l5-6M6 11l1 1m10 0 1-1M12 6v2"/><circle cx="12" cy="15" r="1"/></symbol><symbol id="icon-tool" viewBox="0 0 24 24"><path d="m14 6 4 4 4-4a6 6 0 0 1-8 8l-7 7-4-4 7-7a6 6 0 0 1 8-8l-4 4Z"/></symbol><symbol id="icon-block" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m6 6 12 12"/></symbol><symbol id="icon-message" viewBox="0 0 24 24"><path d="M21 15a3 3 0 0 1-3 3H8l-5 3V6a3 3 0 0 1 3-3h12a3 3 0 0 1 3 3v9Z"/><path d="M7 8h10M7 12h7"/></symbol><symbol id="icon-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol><symbol id="icon-send" viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4L22 2ZM11 13 22 2"/></symbol><symbol id="icon-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></symbol><symbol id="icon-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol><symbol id="icon-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10h.01"/></symbol><symbol id="icon-file" viewBox="0 0 24 24"><path d="M14 2H5v20h14V7l-5-5ZM14 2v5h5M8 12h8M8 16h8"/></symbol><symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M5 12h14m-5-5 5 5-5 5"/></symbol><symbol id="icon-search" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol><symbol id="icon-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5M6 7a7 7 0 0 1 12-1l2 2M4 16l2 2a7 7 0 0 0 12-1"/></symbol></defs></svg>
+
+    <!-- 顶部状态栏 -->
+    <div class="top-status-bar">
+        <div class="system-title">
+            <div class="logo" aria-hidden="true"><svg viewBox="0 0 40 40" width="32" height="32"><path d="M11 27V11Q11 5 20 5Q29 5 29 11V27M11 17H29M14 31L10 36M26 31L30 36M10 33H30" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M12 27Q20 32 28 27" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="15" cy="23" r="1.8" fill="currentColor"/><circle cx="25" cy="23" r="1.8" fill="currentColor"/></svg></div>
+            <div><div class="title-text"><span class="brand-wordmark">{{ product_name }}</span><span class="brand-title">智能调度决策平台</span></div><div class="brand-subtitle">RAIL OPERATIONS CONTROL · 京广高铁</div></div>
+        </div>
+        <div class="status-metrics">
+            <div class="status-item">
+                <span class="status-dot green" id="statusDot"></span>
+                <span id="statusText">连接检测中</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">{{ icon('station') }}</span>
+                <span class="status-value" id="onlineStations">{{ station_codes|length }}</span>
+                <span>线路节点</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">{{ icon('train') }}</span>
+                <span class="status-value" id="trainsRunning">{{ train_ids|length }}</span>
+                <span>列车</span>
+            </div>
+            <div class="status-item">
+                <span class="status-icon">{{ icon('workflow') }}</span>
+                <span>智能决策支持</span>
+            </div>
+        </div>
+        <div class="live-clock" id="liveClock">--:--:--</div>
+    </div>
+
+    <!-- 导航标签 -->
+    <div class="nav-bar" inert>
+        <button class="nav-tab active" onclick="showTab('smart_dispatch', event)">
+            <span class="tab-icon">{{ icon('dispatch') }}</span> 智能调度
+        </button>
+        <button class="nav-tab" onclick="showTab('rolling_horizon_tab', event)">
+            <span class="tab-icon">{{ icon('clock') }}</span> 滚动时域
+        </button>
+    </div>
+
+    <!-- 主内容区 -->
+    <div class="main-content" inert>
+        <section class="workspace-heading">
+            <div class="workspace-title"><span class="route-emblem">{{ icon('route') }}</span><div><h1>{{ product_name }} 智能调度工作台</h1><p>京广高铁 · 北京西 <span class="route-divider">—</span> 安阳东 <span class="heading-separator">/</span> 运行分析与方案辅助</p></div></div>
+            <details class="system-information" id="systemInformation"><summary>{{ icon('info') }} 系统信息</summary><div class="system-information-content"><strong>数据与使用范围</strong><p>当前加载北京西至安阳东运行图快照，覆盖{{ station_codes|length }}个节点、{{ train_ids|length }}列车，并非现场实时接入。</p><p>求解结果依据当前时刻表约束。现场使用前需接入实际资源与信号规则，并完成人工复核和运营方验收。</p><p>会话历史保存在当前设备，可通过会话列表查看、恢复和删除。</p></div></details>
+        </section>
+
+        <!-- 智能调度标签页 -->
+        <div id="smart_dispatch" class="tab-panel active">
+            <div class="dashboard-grid">
+                <aside class="conversation-sidebar" aria-label="本机会话历史">
+                    <div class="sidebar-heading"><h2>{{ icon('message') }} 调度会话</h2><span class="local-badge">本机保存</span></div>
+                    <button class="new-conversation" id="newConversationBtn" onclick="newConversation()">{{ icon('plus') }} 新建会话</button>
+                    <label class="history-search-label" for="historySearch">查找历史会话</label>
+                    <input id="historySearch" class="history-search" placeholder="搜索会话标题" oninput="renderConversationList()">
+                    <div class="conversation-list" id="conversationList" role="list"><p class="history-empty">正在读取本机历史…</p></div>
+                    <button class="delete-conversation" id="deleteConversationBtn" onclick="confirmConversationDeletion()">删除当前会话</button>
+                    <div id="deleteConversationConfirm" class="history-delete-confirm" hidden><p>删除后，本机会话及关联上下文将清除。</p><button onclick="deleteCurrentConversation()">确认删除</button><button onclick="cancelConversationDeletion()">取消</button></div>
+                </aside>
+                <!-- 左侧：调度方案生成 -->
+                <div class="left-panel">
+                    <div class="panel-card chat-panel">
+                        <div class="card-header">
+                            <span class="card-icon">{{ icon('dispatch') }}</span>
+                            <span>智能调度助手</span><span class="active-conversation-title" id="conversationTitle">新的会话</span>
+                        </div>
+                        <div class="card-body">
+                            <details><summary>会话调用与上下文记录</summary>
+                                <button type="button" class="quick-chip" onclick="showConversationObservations()">读取后端记录</button>
+                                <button type="button" class="quick-chip" onclick="showDiagnosticOperations()">读取历史调试记录</button>
+                                <div id="conversationObservationContent" style="max-height:280px;overflow:auto"></div>
+                            </details>
+                            <div class="quick-actions-bar">
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('query_train')"><span>{{ icon('search') }}</span> 查询车次</button>
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('query_station')"><span>{{ icon('station') }}</span> 查询车站</button>
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('limit_speed')"><span>{{ icon('speed') }}</span> 临时限速</button>
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('failure')"><span>{{ icon('tool') }}</span> 突发故障</button>
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('block')"><span>{{ icon('block') }}</span> 区间封锁</button>
+                                <button type="button" class="quick-chip" onclick="fillQuickPrompt('delay')"><span>{{ icon('clock') }}</span> 列车晚点</button>
+                            </div>
+
+                            <div class="input-area">
+                                <div style="position:relative;">
+                                    <textarea id="chatInput" class="chat-textarea" placeholder="输入问题、运行事件或纠正方向…" rows="1" maxlength="8000" aria-label="问题或调度场景" title="Enter 发送，Shift+Enter 换行；处理中可填写纠正方向"></textarea>
+                                    <button id="micBtn" class="mic-button" onclick="toggleSpeech()" title="语音输入（点击开始/停止）">
+                                        <span class="mic-icon">{{ icon('mic') }}</span>
+                                    </button>
+                                </div>
+                                <label for="chatObjective">调度目标</label>
+                                <select id="chatObjective" aria-label="调度优化目标">
+                                    <option value="">自动规划</option>
+                                    <option value="min_total_delay">总延误最小</option>
+                                    <option value="min_max_delay">最大延误最小</option>
+                                    <option value="min_avg_delay">列车最大延误均值最小</option>
+                                </select>
+                                <div class="input-actions">
+                                    <span class="char-count" hidden></span>
+                                    <div style="display:flex;gap:10px;">
+                                        <button id="restoreBtn" class="restore-input" onclick="restoreLastPrompt()" hidden>恢复原输入</button>
+                                        <button id="correctBtn" class="correct-input" onclick="correctAndContinue()">纠正并继续</button>
+                                        <button class="btn-stop" id="stopBtn" onclick="stopProcessing()" style="display:none;">
+                                            {{ icon('stop') }} 停止
+                                        </button>
+                                        <button class="btn-generate" id="sendBtn" onclick="sendChat()">
+                                            <span>{{ icon('send') }}</span> 发送
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="request-status" hidden>
+                                <span id="requestStatus" data-state="idle" role="status" aria-live="polite">等待输入</span>
+                                <span id="requestElapsed" aria-live="off"></span>
+                            </div>
+
+                            <div class="chat-area">
+                                <div class="chat-header">
+                                    {{ icon('message') }} 对话
+                                    <button type="button" class="chat-reading-toggle" id="chatReadingBtn" onclick="toggleChatReading()" aria-expanded="false" aria-controls="chatReadingDialog">展开阅读</button>
+                                </div>
+                                <div class="chat-messages" id="chatMessages" tabindex="0" aria-label="会话消息，可滚动查看上下文">
+                                    <div class="welcome-workspace">
+                                        <h2>开始一个调度会话</h2>
+                                        <p class="welcome-description">选择上方场景，或输入车次、车站及运行事件。</p>
+                                    </div>
+                                </div>
+                                <button type="button" class="chat-latest" id="chatLatestBtn" onclick="scrollChatToBottom(true)" hidden>最新消息 ↓</button>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+
+                <dialog id="chatReadingDialog" class="chat-reading-dialog" aria-label="展开阅读调度会话"></dialog>
+
+                <!-- 右侧：信息面板 -->
+                <div class="right-panel">
+                    <!-- 处理进度 -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <span class="card-icon">{{ icon('station') }}</span>
+                            <span>处理进度</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="progress-track" id="progressSteps">
+                                <div class="progress-step" id="step1">
+                                    <div class="step-circle">L1</div>
+                                    <div class="step-label">数据建模</div>
+                                    <div class="step-status"></div>
+                                </div>
+                                <div class="progress-step" id="step2">
+                                    <div class="step-circle">L2</div>
+                                    <div class="step-label">策略规划</div>
+                                    <div class="step-status"></div>
+                                </div>
+                                <div class="progress-step" id="step3">
+                                    <div class="step-circle">L3</div>
+                                    <div class="step-label">求解执行</div>
+                                    <div class="step-status"></div>
+                                </div>
+                                <div class="progress-step" id="step4">
+                                    <div class="step-circle">L4</div>
+                                    <div class="step-label">方案评估</div>
+                                    <div class="step-status"></div>
+                                </div>
+                            </div>
+                            <div class="progress-status" id="progressText">等待输入...</div>
+                            <details class="source-evidence">
+                                <summary>阶段执行记录</summary>
+                                <ol id="stageEventList" aria-live="polite"></ol>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- 关键指标 -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <span class="card-icon">{{ icon('compare') }}</span>
+                            <span>运行质量与调整影响</span>
+                        </div>
+                        <div class="card-body">
+                            <p class="operational-scope-title">区段到达质量 <span>每列一次</span></p>
+                            <div class="operational-metrics-grid">
+                                <div class="operational-metric" title="到达晚点不超过本次阈值的列车比例"><span>到达正点率</span><div><strong id="opsArrivalOnTime">—</strong><small>%</small></div></div>
+                                <div class="operational-metric" title="包含零晚点列车，每列只统计一次"><span>平均到达晚点</span><div><strong id="opsArrivalAvg">—</strong><small>分/列</small></div></div>
+                                <div class="operational-metric" title="所选统计点的最大正到达晚点"><span>最大到达晚点</span><div><strong id="opsArrivalMax">—</strong><small>分</small></div></div>
+                                <div class="operational-metric" title="到达晚点超过本次阈值"><span>到达晚点列车</span><div><strong id="opsArrivalLate">—</strong><small>列</small></div></div>
+                                <div class="operational-metric" title="每列统计点正到达晚点之和"><span>到达晚点总量</span><div><strong id="opsArrivalTotal">—</strong><small>列车·分</small></div></div>
+                                <div class="operational-metric" title="任一建模节点到发时刻与图定不同"><span>时刻调整列车</span><div><strong id="opsAdjusted">—</strong><small>列</small></div></div>
+                            </div>
+                            <p id="opsPopulation" class="operational-population" aria-live="polite">等待方案 · 到达统计尚不可用</p>
+                            <details class="operational-definitions"><summary>到达统计定义</summary>
+                                <p>测量点：各列车在本次建模区段的最后到达节点，不冒称车次实际终到。晚点为调整到达减图定到达的正值，提前到达按0计。</p>
+                                <p>总量为每列一次的正到达晚点之和；平均值除以固定参与列车数，含零晚点列车。正点率为晚点≤本次配置阈值的列车数/参与列车数；晚点列车为超过该阈值的列车数。</p>
+                                <p>缺少任一列车到达依据时，到达汇总不填值，并显示测量覆盖数。时刻调整按任一到发时刻与图定不同计列车数，未提供完整比较依据时不填值。</p>
+                                <p>当前阈值为项目配置，并非已核验的中国高铁统一标准；不计算没有旅客人数、取消记录依据的旅客晚点或停运率。</p>
+                            </details>
+                            <details class="solver-metric-diagnostics"><summary>扩展求解诊断</summary>
+                            <div class="metrics-grid">
+                                <div class="metric-box" id="mb-total">
+                                    <div class="metric-value" id="metricTotalDelay">-</div>
+                                    <div class="metric-label">累计出发延误(分)</div>
+                                </div>
+                                <div class="metric-box" id="mb-max">
+                                    <div class="metric-value" id="metricMaxDelay">-</div>
+                                    <div class="metric-label">最大出发延误(分)</div>
+                                </div>
+                                <div class="metric-box" id="mb-avg">
+                                    <div class="metric-value" id="metricAvgDelay">-</div>
+                                    <div class="metric-label">平均最大延误(分)</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricOnTime">-</div>
+                                    <div class="metric-label">全程阈内列车率</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricGrade">-</div>
+                                    <div class="metric-label">项目综合评级</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricAffected">-</div>
+                                    <div class="metric-label">出发晚点列车</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricTerminalOnTime">-</div>
+                                    <div class="metric-label">区段末站准点率</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricRecoveryRate">-</div>
+                                    <div class="metric-label">沿程改善列车率</div>
+                                </div>
+                                <div class="metric-box">
+                                    <div class="metric-value" id="metricStationPressure">-</div>
+                                    <div class="metric-label">单站最多晚点列车</div>
+                                </div>
+                            </div>
+                            <p id="metricPopulation" class="metric-context" aria-live="polite">等待本次方案 · 统计范围待确认</p>
+                            <details class="metric-definitions">
+                                <summary>求解诊断口径</summary>
+                                <p>累计出发延误：各列、各节点正出发延误之和。同一晚点会在沿途重复累计，不等于旅客延误。</p>
+                                <p>最大出发延误：所有节点正出发延误的最大值。平均最大延误：各列最大值之和除以固定参与列车数，包含零延误列车。出发晚点列车：任一节点出发延误&gt;0的列车数。</p>
+                                <p>全程阈内列车率：各列最大出发延误不超过本次配置阈值的比例。区段末站准点率：建模区段最后节点的到达延误不超过该阈值的比例，不代表全线路终到统计。</p>
+                                <p>沿程改善列车率：受影响列车中末节点出发延误小于首次正出发延误的比例；不表示与其他调度方案相比的因果改善，无受影响列车时不适用。</p>
+                                <p>单站最多晚点列车：全方案同一节点出发晚点的不同列车数最大值；不表示同时占用、股道拥堵或容量利用率。</p>
+                                <p>项目综合评级：配置权重与阈值计算的A/B/C/D等级，不是铁路行业评级或行车批准。实际运营准点阈值须由运营方确认。</p>
+                            </details>
+                            </details>
+                        </div>
+                    </div>
+
+                    <!-- 风险提示 -->
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <span class="card-icon">{{ icon('warning') }}</span>
+                            <span>风险提示</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="risk-list" id="riskWarnings">
+                                <div class="risk-empty">尚未进行方案评估</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <section id="diagramSection" class="panel-card timetable-result-panel" style="display:none;" aria-labelledby="diagramWorkspaceTitle">
+                <div class="card-header timetable-workspace-header">
+                    <div class="line-heading"><span class="card-icon">{{ icon('compare') }}</span><div><h2 id="diagramWorkspaceTitle">京广高铁 · 列车运行调整图</h2><p>基本图背景 · 调整计划 · 到发核对</p></div></div>
+                    <a class="tt-workspace-link" href="#lineWorkspaceTitle">线路态势 {{ icon('route') }}</a>
+                    <a class="tt-workspace-link" href="#detailSection">结果依据 {{ icon('file') }}</a>
+                </div>
+                <div class="card-body" id="diagramContainer" aria-live="polite">生成方案后可查看运行图对照。</div>
+            </section>
+
+            <!-- 线路工作区：计划快照与方案指标分开呈现 -->
+            <section class="panel-card line-overview" aria-labelledby="lineWorkspaceTitle">
+                <div class="card-header line-workspace-header">
+                    <div class="line-heading"><span class="card-icon">{{ icon('route') }}</span>
+                        <div><h2 id="lineWorkspaceTitle">线路运行态势</h2><p>京广高铁 · 北京西 — 安阳东</p></div>
+                    </div>
+                    <div class="line-header-actions"><span id="lineSnapshotTag" class="line-snapshot-tag">运行图快照</span>
+                        <button type="button" class="line-refresh" id="lineRefreshBtn">{{ icon('refresh') }} 刷新</button>
+                    </div>
+                </div>
+                <div class="card-body">
+                    <div class="line-summary" aria-label="线路状态摘要">
+                        <div><span>在途列车</span><strong id="activeTrainCount">—</strong><small>列</small></div>
+                        <div><span>区间运行</span><strong id="lineRunningCount">—</strong><small>列</small></div>
+                        <div><span>站点停靠</span><strong id="lineStoppedCount">—</strong><small>列</small></div>
+                        <div title="当前在途列车中，方案最大出发延误大于0的列车数；非实时监测值"><span>方案晚点列车</span><strong id="lineDelayedCount">—</strong><small>列</small></div>
+                    </div>
+                    <div class="line-section-heading"><h3>区段位置概览</h3><span id="lineMapCoverage">等待快照</span></div>
+                    <div class="line-map" id="lineMapContainer">
+                        <svg id="lineMapSvg" viewBox="0 0 1240 220" xmlns="http://www.w3.org/2000/svg" role="group" aria-label="计划时刻插值的列车位置；选择车次查看明细">
+                            <g id="lineInfrastructure"></g><g id="trainMarkers"></g>
+                        </svg>
+                    </div>
+                    <div class="line-legend">
+                        <span class="line-legend-item"><i class="line-legend-dot" style="background:#168466"></i> 区间运行</span>
+                        <span class="line-legend-item"><i class="line-legend-dot" style="background:#1859a1"></i> 站点停靠</span>
+                        <span class="line-legend-item"><i class="line-legend-dot" style="background:#a56b12"></i> 方案最大延误 &gt; 0</span>
+                        <span class="line-legend-item"><i class="line-legend-dot" style="background:#b93e49"></i> 方案最大延误 &gt; 10分</span>
+                        <span class="line-map-hint">点击车次查看详情 · 位置按计划时刻插值</span>
+                    </div>
+                    <div class="line-train-detail" id="lineTrainDetail" aria-live="polite">选择图中车次或下方列表，查看计划信息。</div>
+                    <div class="line-catalog-tabs" role="group" aria-label="列车列表范围">
+                        <button type="button" id="lineScopeAll" aria-pressed="true">全天运行图 <span id="lineCatalogCount">—</span></button>
+                        <button type="button" id="lineScopeActive" aria-pressed="false">在途列车 <span id="lineActiveScopeCount">—</span></button>
+                    </div>
+                    <div class="line-list-toolbar">
+                        <div><h3>列车运行图明细</h3><span id="lineListCount">等待快照</span></div>
+                        <div class="line-list-filters">
+                            <label for="lineTrainSearch">{{ icon('search') }}<input id="lineTrainSearch" type="search" maxlength="80" placeholder="搜索车次 / 站点" aria-label="搜索车次或站点"></label>
+                            <select id="lineTrainFilter" aria-label="筛选列车状态"><option value="all">全部状态</option><option value="running">区间运行</option><option value="stopped">站点停靠</option><option value="pending">计划未进入区段</option><option value="completed">计划已离开区段</option><option value="delayed">方案晚点</option></select>
+                        </div>
+                    </div>
+                    <div class="line-table-scroll" tabindex="0" aria-label="列车运行图列表，可滚动查看全部列车">
+                        <table class="line-train-table"><thead><tr><th scope="col">车次</th><th scope="col">状态</th><th scope="col">区段范围 / 计划位置</th><th scope="col">下一计划事件</th><th scope="col">方案最大延误</th><th scope="col">操作</th></tr></thead>
+                        <tbody id="lineTrainRows"><tr><td colspan="6" class="line-table-empty">正在读取运行图快照…</td></tr></tbody></table>
+                    </div>
+                    <p id="lineMapStatus" class="line-map-status" role="status">运行图状态待刷新</p>
+                </div>
+            </section>
+
+            <!-- 详细方案 -->
+            <div class="detail-section" id="detailSection">
+                <div class="detail-toggle" id="detailToggle" onclick="toggleDetail()">
+                    <h2 style="font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;">
+                        <span>{{ icon('file') }}</span> 结果与依据
+                    </h2>
+                    <span class="toggle-arrow" id="detailArrow">&#9660;</span>
+                </div>
+                <div class="detail-body" id="detailContent">
+                    <div id="executionEvidenceSection" class="info-card" hidden>
+                        <div class="info-card-title">执行证据与来源</div>
+                        <p class="metric-context">以下为本次返回的检索、事实及工具记录；候选准入请查看约束检查记录。</p>
+                        <div id="executionEvidenceContent" class="info-card-content"></div>
+                    </div>
+                    <div id="admissionSection" class="info-card" style="display:none;">
+                        <div class="info-card-title">约束检查与准入记录</div>
+                        <div class="info-card-content" id="admissionContent" style="white-space:pre-wrap;"></div>
+                    </div>
+                    <div id="solverInfoSection" class="info-card highlight" style="display:none;">
+                        <div class="info-card-title">{{ icon('speed') }} 求解器选择与推荐依据</div>
+                        <div class="info-card-content" id="solverInfoContent"></div>
+                    </div>
+                    <div id="comparisonResultsSection" class="info-card" style="display:none;">
+                        <div class="info-card-title">{{ icon('compare') }} 多求解器对比结果</div>
+                        <div class="info-card-content" id="comparisonResultsContent"></div>
+                    </div>
+                    <div id="naturalPlanSection" class="info-card" style="display:none;">
+                        <div class="info-card-title">{{ icon('info') }} 调度方案说明</div>
+                        <div class="info-card-content" id="naturalPlanContent"></div>
+                    </div>
+                    <div id="opsGuideSection" class="info-card warn" style="display:none;">
+                        <div class="info-card-title">{{ icon('station') }} 检索参考（须核对适用故障）</div>
+                        <div class="info-card-content" id="opsGuideContent"></div>
+                    </div>
+                    <div id="scheduleSection" style="margin-top:16px;">
+                        <h4 id="scheduleTitle" style="font-size:13px;font-weight:600;color:var(--text-secondary);margin-bottom:10px;">优化后时刻表</h4>
+                        <div id="scheduleTable"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+        <!-- 滚动时域调度标签页 -->
+        <div id="rolling_horizon_tab" class="tab-panel">
+            <div class="dashboard-grid">
+                <!-- 左侧：事件输入 + 状态 -->
+                <div class="left-panel">
+                    <div class="panel-card">
+                        <div class="card-header">
+                            <span class="card-icon">{{ icon('clock') }}</span>
+                            <span>滚动时域调度 — 多事件连续处置</span>
+                        </div>
+                        <div class="card-body">
+                            <p style="color:var(--text-secondary);font-size:12px;margin-bottom:14px;">
+                                基础连续处置采用FCFS。下方任务面板提供证据查看、恢复核对和完整人工方案入口；候选须人工确认后更新运行图。过去时刻依据上一版运行图固定；事件须作用于尚未到达的节点。次日时间使用24:xx、25:xx。
+                            </p>
+                            <!-- 事件输入表单 -->
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+                                <div>
+                                    <label for="rhTrainId" style="font-size:11px;color:var(--text-muted);">列车ID</label>
+                                    <input id="rhTrainId" class="btn-secondary" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;" value="G1563" placeholder="如 G1563">
+                                </div>
+                                <div>
+                                    <label for="rhStation" style="font-size:11px;color:var(--text-muted);">车站代码</label>
+                                    <input id="rhStation" class="btn-secondary" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;" value="SJP" placeholder="如 SJP">
+                                </div>
+                                <div>
+                                    <label for="rhDelayMin" style="font-size:11px;color:var(--text-muted);">延误(分钟)</label>
+                                    <input id="rhDelayMin" type="number" class="btn-secondary" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;" value="20" min="1" max="300">
+                                </div>
+                                <div>
+                                    <label for="rhTime" style="font-size:11px;color:var(--text-muted);">当日时间 (HH:MM 或 HH:MM:SS)</label>
+                                    <input id="rhTime" class="btn-secondary" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;" value="19:00" placeholder="当日 HH:MM 或 HH:MM:SS">
+                                </div>
+                                <div>
+                                    <label style="font-size:11px;color:var(--text-muted);">事件类型</label>
+                                    <select id="rhEventType" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;">
+                                        <option value="sudden_failure">突发故障</option>
+                                        <option value="temporary_speed_limit">临时限速</option>
+                                        <option value="section_blockade">区间封锁</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label for="rhSolver" style="font-size:11px;color:var(--text-muted);">求解器</label>
+                                    <select id="rhSolver" style="width:100%;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:13px;">
+                                        <option value="fcfs">FCFS · 基础连续处置</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div style="display:flex;gap:10px;margin-bottom:8px;">
+                                <button id="rhAddBtn" class="btn btn-primary" onclick="rhAddEvent()" style="flex:1;">
+                                    {{ icon('plus') }} 添加事件
+                                </button>
+                                <button id="rhResetBtn" class="btn btn-warning" onclick="rhReset()" style="background:rgba(255,171,0,0.15);border:1px solid var(--warning);color:var(--warning);">
+                                    {{ icon('clock') }} 恢复基准图
+                                </button>
+                                <button id="rhSaveBtn" class="btn btn-success" onclick="rhSaveDiagram()" style="background:rgba(0,200,83,0.15);border:1px solid var(--success);color:var(--success);">
+                                    {{ icon('file') }} 存档
+                                </button>
+                            </div>
+                            <div id="rhResetConfirmation" hidden role="group" aria-label="重置确认" style="margin-top:10px;padding:12px;border:1px solid var(--warning);border-radius:8px;">
+                                <p>恢复本服务日配置基准时刻表，历史调整与存档保留。恢复操作不代表基准图已获程序准入。存在活动任务时，请先完成或终止任务。</p>
+                                <button id="rhConfirmResetBtn" class="btn btn-warning" onclick="rhReset(true)">确认恢复</button>
+                                <button class="btn" onclick="document.getElementById('rhResetConfirmation').hidden=true;document.getElementById('rhResetBtn').focus();">取消重置</button>
+                            </div>
+                            <div id="rhCandidatePanel" hidden style="margin-top:12px;padding:12px;border:1px solid var(--border-color);border-radius:8px;">
+                                <p id="rhTaskState"></p>
+                                <div id="rhManagedTask" role="region" aria-label="滚动调度任务操作与证据"></div>
+                            </div>
+                            <!-- 事件时间线 -->
+                            <div id="rhTimeline" style="max-height:200px;overflow-y:auto;margin-top:8px;">
+                                <p style="color:var(--text-muted);font-size:12px;text-align:center;">暂无事件 — 添加第一个延误事件开始滚动时域调度</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- 右侧：状态面板 -->
+                <div class="right-panel">
+                    <div class="panel-card">
+                        <div class="card-header"><span class="card-icon">{{ icon('compare') }}</span><span>当前调度状态</span><button id="rhRefreshBtn" class="btn btn-secondary" onclick="rhRefreshState()" style="margin-left:auto;">刷新</button></div>
+                        <div class="card-body">
+                            <div id="rhStateDisplay" style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+                                <div class="metric-mini">
+                                    <span class="metric-label">当前阶段</span>
+                                    <span class="metric-value" id="rhStage">0</span>
+                                </div>
+                                <div class="metric-mini">
+                                    <span class="metric-label">累计出发延误</span>
+                                    <span class="metric-value" id="rhTotalDelay">0 min</span>
+                                </div>
+                                <div class="metric-mini">
+                                    <span class="metric-label">最大出发延误</span>
+                                    <span class="metric-value" id="rhMaxDelay">0 min</span>
+                                </div>
+                                <div class="metric-mini">
+                                    <span class="metric-label">使用求解器</span>
+                                    <span class="metric-value" id="rhSolverUsed" style="font-size:13px;">—</span>
+                                </div>
+                                <div class="metric-mini">
+                                    <span class="metric-label">调度命令数</span>
+                                    <span class="metric-value" id="rhOrderCount">0</span>
+                                </div>
+                                <div class="metric-mini">
+                                    <span class="metric-label">延误列车数</span>
+                                    <span class="metric-value" id="rhDelayTrains">0</span>
+                                </div>
+                            </div>
+                            <p id="rhStateContext" role="status" aria-live="polite" style="font-size:12px;color:var(--text-secondary);margin-top:12px;">等待读取当前方案状态</p>
+                        </div>
+                    </div>
+                    <!-- 累积延误详情 -->
+                    <div class="panel-card" style="margin-top:16px;">
+                        <div class="card-header"><span class="card-icon">{{ icon('warning') }}</span><span>累积延误列车</span></div>
+                        <div class="card-body" id="rhDelayDetail" style="max-height:300px;overflow-y:auto;">
+                            <p style="color:var(--text-muted);font-size:12px;text-align:center;">暂无延误数据</p>
+                        </div>
+                    </div>
+                </div>
+                    <!-- 查询面板 -->
+                    <div class="panel-card rh-query-panel">
+                        <div class="card-header"><span class="card-icon">{{ icon('search') }}</span><span>快速查询</span></div>
+                        <div class="card-body">
+                            <div style="display:flex;gap:8px;">
+                                <input id="rhQueryInput" aria-label="查询当前方案中的车次或站码" onkeydown="if(event.key==='Enter'){event.preventDefault();rhQuery();}" placeholder="车次G1563 或 站码SJP" style="flex:1;padding:8px 12px;background:var(--bg-input);border:1px solid var(--border-color);border-radius:var(--radius-sm);color:var(--text-primary);font-size:12px;">
+                                <button class="btn btn-primary" onclick="rhQuery()" style="padding:8px 16px;">查询</button>
+                            </div>
+                            <div id="rhQueryResult" style="display:none;margin-top:8px;background:var(--bg-secondary);padding:10px;border-radius:var(--radius-sm);font-size:12px;max-height:320px;overflow:auto;color:var(--text-secondary);"></div>
+                        </div>
+                    </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Toast 容器 -->
+    <div id="toastContainer"></div>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <p>{{ product_title }} &middot; 运行分析 · 调度决策 · 方案核对</p>
+    </footer>
+
+    <!-- 内联诊断脚本: 全局错误捕获 + 时钟 + 健康检测 + 诊断 + JS加载 -->
+    <script>
+    window.APP_BRAND = {{ product_name | tojson }};
+    window.SPEECH_SERVER_CONFIGURED = {{ speech_server_configured | default(none) | tojson }};
+    (function() {
+        // ── 0. 计算正确的根路径 (支持反向代理) ──
+        var _pagePath = window.location.pathname;
+        // 路径示例: /dsw-2672/ide/proxy/8081/ → 确保以 / 结尾
+        if (_pagePath.substring(_pagePath.length - 1) !== '/') {
+            _pagePath = _pagePath.substring(0, _pagePath.lastIndexOf('/') + 1);
+        }
+        var _ROOT = window.location.origin + _pagePath;
+        window.APP_ROOT = _ROOT;  // 暴露给main_unified.js使用
+        // ── 1. 全局错误捕获面板 ──
+        var _errBanner = document.createElement('div');
+        _errBanner.id = '_sysErrBanner';
+        _errBanner.style.cssText = 'display:none;position:fixed;top:0;left:0;right:0;z-index:99999;'
+            + 'background:#b71c1c;color:#fff;padding:8px 16px;font-size:13px;font-family:monospace;'
+            + 'white-space:pre-wrap;max-height:200px;overflow-y:auto;box-shadow:0 4px 12px rgba(0,0,0,0.5);';
+        document.body.insertBefore(_errBanner, document.body.firstChild);
+        function _showError(label, detail) {
+            if (_errBanner) {
+                _errBanner.dataset.category = label;
+                _errBanner.style.display = 'block';
+                _errBanner.textContent = '[ERR] ' + label + ' ' + detail;
+                // 添加关闭按钮 (使用DOM避免引号转义问题)
+                var btn = document.createElement('button');
+                btn.textContent = 'x';
+                btn.style.cssText = 'float:right;background:#fff;color:#b71c1c;border:none;border-radius:4px;padding:2px 8px;cursor:pointer;font-weight:bold;';
+                btn.onclick = function() { _errBanner.style.display = 'none'; };
+                _errBanner.appendChild(btn);
+            }
+            console.error('[SYS] ' + label, detail);
+        }
+        function _clearConnectionError() {
+            // 连通性恢复只清理旧离线提示，不掩盖独立脚本错误。
+            if (_errBanner && _errBanner.dataset.category === '后端离线') {
+                _errBanner.style.display = 'none';
+            }
+        }
+        window.reportKARailResourceError = _showError;
+        document.querySelectorAll('link[data-failed="true"]').forEach(function() {
+            _showError('样式加载失败', '请检查本机连接后刷新页面。');
+        });
+        window.onerror = function(msg, url, line, col, err) {
+            _showError('JS Runtime', (msg||'?') + ' @ ' + (url||'').split('/').pop() + ':' + line);
+            return false;
+        };
+        window.addEventListener('unhandledrejection', function(e) {
+            _showError('Promise Reject', (e.reason ? (e.reason.message||String(e.reason)) : '?'));
+        });
+
+        // ── 2. 后端连通性检查 (静默, 仅失败时报错) ──
+        function _fetchJson(path, label) {
+            var fullUrl = _ROOT + path;
+            var timeoutSignal = (typeof AbortSignal !== 'undefined' && AbortSignal.timeout)
+                ? AbortSignal.timeout(5000) : null;
+            return fetch(fullUrl, {method: 'GET', signal: timeoutSignal})
+                .then(function(r) {
+                    if (!r.ok) return r.text().then(function(t) {
+                        throw new Error(label + ' HTTP' + r.status + ' → ' + t.substring(0, 150)); });
+                    var ct = r.headers.get('Content-Type') || '';
+                    if (ct.indexOf('application/json') === -1) return r.text().then(function(t) {
+                        throw new Error(label + ' 非JSON响应 → ' + t.substring(0, 150)); });
+                    return r.json();
+                });
+        }
+        var _healthRequest = null;
+        window.KARailHealthChecksManaged = true;
+        function _checkBackend() {
+            if (_healthRequest) return _healthRequest;
+            _healthRequest = _fetchJson('api/health', 'health')
+            .then(function(d) {
+                _clearConnectionError();
+                var dot = document.getElementById('statusDot');
+                var txt = document.getElementById('statusText');
+                if (dot) dot.style.background = '#00c853';
+                if (txt) txt.textContent = '正常 (' + d.trains_count + '列车)';
+            })
+            .catch(function(e) {
+                var dot = document.getElementById('statusDot');
+                var txt = document.getElementById('statusText');
+                if (dot) dot.style.background = '#ff5252';
+                if (txt) txt.textContent = '连接暂不可用';
+                _showError('后端离线', '连接暂不可用，系统将自动重新检测。');
+                console.error('健康检查失败:', e.message || String(e));
+            })
+            .finally(function() { _healthRequest = null; });
+            return _healthRequest;
+        }
+        _checkBackend();
+
+        // ── 2. 实时时钟 ──
+        function _updateClock() {
+            var el = document.getElementById('liveClock');
+            if (!el) return;
+            var now = new Date();
+            el.textContent = now.toLocaleTimeString('zh-CN', {hour12: false});
+            el.title = '系统时钟 | ' + now.toISOString();
+        }
+        _updateClock();
+        setInterval(_updateClock, 1000);
+        window.KARailClockManaged = true;
+
+        // ── 3. 定期健康检查 (静默) ──
+        setInterval(_checkBackend, 20000);
+
+        // 线路工作区由主JS统一渲染和轮询，避免两套布局/数据状态。
+        window._optDelayMap = {};
+
+        // ── 5. 动态加载主JS ──
+        // 普通加载遵循服务器ETag；仅网络加载失败时有限重试。
+        var _jsUrl = _ROOT + 'static/main_unified.js?v={{ asset_versions["main_unified.js"] }}';
+        function _loadMainScript(attempt) {
+            var script = document.createElement('script');
+            script.src = _jsUrl + (attempt ? '&retry=' + attempt : '');
+            script.onload = function() {
+                var missing = ['sendChat','stopProcessing','displayResult','showToast','showTab',
+                               'rhRefreshState','generateDiagram']
+                    .some(function(fn) { return typeof window[fn] !== 'function'; });
+                if (missing) {
+                    _showError('组件初始化异常', '请刷新页面；如持续出现，请查看服务日志。');
+                    return;
+                }
+                document.querySelectorAll('.nav-bar[inert], .main-content[inert]').forEach(function(region) {
+                    region.inert = false;
+                });
+            };
+            script.onerror = function() {
+                script.remove();
+                if (attempt < 2) {
+                    setTimeout(function() { _loadMainScript(attempt + 1); }, 1000 * (attempt + 1));
+                } else {
+                    _showError('交互组件加载失败', '请检查本机连接后刷新页面。');
+                }
+            };
+            document.body.appendChild(script);
+        }
+        function _loadTimetableScript(attempt) {
+            var script = document.createElement('script');
+            script.src = _ROOT + 'static/timetable_workspace.js?v={{ asset_versions["timetable_workspace.js"] }}' + (attempt ? '&retry=' + attempt : '');
+            script.onload = function() { _loadWorkspaceScript(0); };
+            script.onerror = function() {
+                script.remove();
+                if (attempt < 2) setTimeout(function() { _loadTimetableScript(attempt + 1); }, 1000 * (attempt + 1));
+                else { _showError('运行图组件加载失败', '请检查本机连接后刷新页面。'); _loadWorkspaceScript(0); }
+            };
+            document.body.appendChild(script);
+        }
+        function _loadEvidenceScript(attempt) {
+            var script = document.createElement('script');
+            script.src = _ROOT + 'static/execution_evidence.js?v={{ asset_versions["execution_evidence.js"] }}' + (attempt ? '&retry=' + attempt : '');
+            script.onload = function() { _loadTimetableScript(0); };
+            script.onerror = function() {
+                if (attempt < 2) setTimeout(function() { _loadEvidenceScript(attempt + 1); }, 1000 * (attempt + 1));
+                else _showError('证据组件加载失败', '请刷新页面后重试');
+            };
+            document.body.appendChild(script);
+        }
+        function _loadWorkspaceScript(attempt) {
+            var script = document.createElement('script');
+            script.src = _ROOT + 'static/rolling_workspace_controls.js?v={{ asset_versions["rolling_workspace_controls.js"] }}' + (attempt ? '&retry=' + attempt : '');
+            script.onload = function() { _loadMemoryScript(0); };
+            script.onerror = function() {
+                script.remove();
+                if (attempt < 2) setTimeout(function() { _loadWorkspaceScript(attempt + 1); }, 1000 * (attempt + 1));
+                else _showError('工作区交互组件加载失败', '请刷新页面后重试');
+            };
+            document.body.appendChild(script);
+        }
+        function _loadMemoryScript(attempt) {
+            var script=document.createElement('script');
+            script.src=_ROOT+'static/memory_evidence.js?v={{ asset_versions["memory_evidence.js"] }}'+(attempt?'&retry='+attempt:'');
+            script.onload=function(){_loadTaskScript(0);};
+            script.onerror=function(){script.remove();if(attempt<2)setTimeout(function(){_loadMemoryScript(attempt+1);},1000*(attempt+1));
+                else {_showError('记忆证据组件加载失败','请刷新页面后重试');_loadTaskScript(0);}};
+            document.body.appendChild(script);
+        }
+        function _loadTaskScript(attempt) {
+            var script=document.createElement('script');
+            script.src=_ROOT+'static/dispatch_tasks.js?v={{ asset_versions["dispatch_tasks.js"] }}'+(attempt?'&retry='+attempt:'');
+            script.onload=function(){_loadConversationObservationScript(0);};
+            script.onerror=function(){script.remove();if(attempt<2)setTimeout(function(){_loadTaskScript(attempt+1);},1000*(attempt+1));
+                else _showError('持久任务组件加载失败','请刷新页面后重试');};
+            document.body.appendChild(script);
+        }
+        function _loadConversationObservationScript(attempt) {
+            var script=document.createElement('script');
+            script.src=_ROOT+'static/conversation_observations.js?v={{ asset_versions["conversation_observations.js"] }}'+(attempt?'&retry='+attempt:'');
+            script.onload=function(){_loadMainScript(0);};
+            script.onerror=function(){script.remove();if(attempt<2)setTimeout(function(){_loadConversationObservationScript(attempt+1);},1000*(attempt+1));
+                else {_showError('会话观测组件加载失败','请刷新页面后重试');_loadMainScript(0);}};
+            document.body.appendChild(script);
+        }
+        _loadEvidenceScript(0);
+
+        console.log(window.APP_BRAND + ' ' + _ROOT);
+    })();
+    </script>
+</body>
+</html>

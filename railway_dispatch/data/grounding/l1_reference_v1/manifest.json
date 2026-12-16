@@ -1,0 +1,48 @@
+{
+  "schema_version": "karail_l1_reference_v1",
+  "origin": "exp1_incident_card/benchmark/source_data",
+  "adapter_origin_sha256": "d9423b839bb0d0719dc31e8e83fd7c5f7367e829a2300236c129088920b23088",
+  "members": [
+    {
+      "path": "stations.json",
+      "sha256": "4fd8c691c58cb312b0619aae0fc327293dbd96d9f5c8f9dc4aecb1d2344c257d",
+      "origin_sha256": "2f73d9c9227652226d7c8fa6290482e03578ac0c1e5c035a187430514d6adf8b"
+    },
+    {
+      "path": "station_alias.json",
+      "sha256": "55be682d81ee3aaf1e33dff103e9b56a6983df3a811713b80026586738668598",
+      "origin_sha256": "c3d821aa4b74d8d0aea18905d7195fc4beab9e0b2988ada194175d7e74a0a2ce"
+    },
+    {
+      "path": "trains.json",
+      "sha256": "ef96a0238315ebd541fe834ac17ef986cf6e9fb91a49278f8f77602ff25aae0c"
+    },
+    {
+      "path": "train_id_mapping.csv",
+      "sha256": "6f1f280e31ed2081693937912b33c72e36c67981a6594efd66b410e21f788924"
+    },
+    {
+      "path": "plan_timetable.csv",
+      "sha256": "c3a6e91c1c91672bd5f220b2f745d6a6f42610ef0b16b0c267da44ffd0ec1109"
+    }
+  ],
+  "revision": "operating_track_counts_20261104",
+  "field_authority": [
+    {
+      "path": "data/stations.json",
+      "sha256": "b535efce953f93a802eaf72b620a96b68af93c11e60ef533b7c57008f765841a",
+      "fields": [
+        "track_count"
+      ],
+      "identity": "station_code"
+    },
+    {
+      "path": "data/station_alias.json",
+      "sha256": "2085f5c8f60ce30ff322860e3caea28a6310685567c06631d06d0e9d262f72bf",
+      "fields": [
+        "track_count"
+      ],
+      "identity": "station_idx"
+    }
+  ]
+}

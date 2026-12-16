@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0",
+  "schema_name": "L4 dispatch case schema",
+  "description": "Schema for railway dispatch experience cases. Only cases that pass PolicyEngine ACCEPT and safety thresholds are admitted.",
+  "required_fields": [
+    "case_id",
+    "timestamp",
+    "scenario_fingerprint",
+    "decision_trace",
+    "outcome",
+    "safety_certification",
+    "utility_score",
+    "status"
+  ],
+  "field_definitions": {
+    "case_id": {
+      "type": "string",
+      "format": "CASE-YYYYMMDD-NNN-G",
+      "description": "Unique case identifier with date, sequence, grade"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "iso8601",
+      "description": "When this case was created"
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0",
+      "description": "Schema version of this case record"
+    },
+    "scenario_fingerprint": {
+      "type": "object",
+      "fields": {
+        "scene_category": "string (临时限速/突发故障/区间封锁)",
+        "fault_type": "string (暴雨/大风/冰雪/接触网/信号/...)",
+        "location_code": "string (XSD, BDD, XSD-BDD, ...)",
+        "location_name": "string",
+        "affected_section": "string",
+        "expected_duration_minutes": "number",
+        "affected_train_count": "number",
+        "time_of_day": "string (morning/noon/afternoon/evening/night)",
+        "is_peak": "boolean",
+        "severity": "string (minor/medium/major/critical)"
+      }
+    },
+    "context_snapshot": {
+      "type": "object",
+      "fields": {
+        "network_snapshot_summary": "object",
+        "accident_card_hash": "string (sha256 for integrity)"
+      }
+    },
+    "decision_trace": {
+      "type": "object",
+      "fields": {
+        "selected_solver": "string (mip/fcfs/hierarchical/max-delay-first/noop)",
+        "optimization_objective": "string (min_total_delay/min_max_delay/min_avg_delay/real_time/min_propagation)",
+        "solver_time_limit": "number or null",
+        "solver_optimality_gap": "number or null",
+        "planning_intent": "string",
+        "skill_name": "string",
+        "l2_reasoning": "string (why this solver was chosen)"
+      }
+    },
+    "outcome": {
+      "type": "object",
+      "fields": {
+        "metrics": {
+          "total_delay_minutes": "number",
+          "max_delay_minutes": "number",
+          "avg_delay_minutes": "number",
+          "affected_trains_count": "number",
+          "solving_time_seconds": "number",
+          "on_time_rate": "number (0-1)",
+          "propagation_coefficient": "number",
+          "evaluation_grade": "string (A/B/C/D)"
+        },
+        "score_breakdown": "object",
+        "pareto_rank": "number",
+        "iteration_selected": "number"
+      }
+    },
+    "safety_certification": {
+      "type": "object",
+      "fields": {
+        "policy_decision": "string (ACCEPT/FALLBACK/RERUN)",
+        "validation_passed": "boolean",
+        "constraint_violations": "list of strings",
+        "risk_warnings": "list of strings",
+        "safety_score": "number (0-1)",
+        "evaluated_by": "string",
+        "certification_time": "string (iso8601)"
+      }
+    },
+    "utility_score": {
+      "type": "number",
+      "range": "0-1",
+      "description": "Composite utility score for ranking and retention"
+    },
+    "access_count": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times this case was retrieved"
+    },
+    "last_accessed": {
+      "type": "string or null",
+      "format": "iso8601",
+      "description": "Last retrieval timestamp"
+    },
+    "status": {
+      "type": "string",
+      "enum": ["active", "archived", "deleted"],
+      "default": "active"
+    }
+  }
+}

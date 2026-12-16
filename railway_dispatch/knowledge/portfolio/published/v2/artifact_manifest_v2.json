@@ -1,0 +1,49 @@
+{
+  "schema_version": "artifact_manifest_v2.0",
+  "created_at": "2026-07-24T09:48:45.127201",
+  "git_commit": "3a9c6cfb7406daf8252aab8e4197c624f5588077",
+  "git_dirty": true,
+  "python": "3.11.14 | packaged by conda-forge | (main, Oct 22 2025, 22:46:25) [GCC 14.3.0]",
+  "files": {
+    "gate_report_v2.json": {
+      "sha256": "sha256:02f5194ac7f6e4bc7b867debf7290d45b0b50c9f8dc229ed0edc9dfef52bc81d",
+      "size_bytes": 329
+    },
+    "scenario_definitions_v2.json": {
+      "sha256": "sha256:08c79665fd46ed88c037aab23c2cb690ba0921d4ab3e533b0267e90bec53cc47",
+      "size_bytes": 2866533
+    },
+    "coverage_report_v2.json": {
+      "sha256": "sha256:81083e6205b4e36152016902d6069383cc4eb2c9ba4d49f2e43ea3c41a857d22",
+      "size_bytes": 532
+    },
+    "portfolio_v2.json": {
+      "sha256": "sha256:101e2e72ef924bfd86a4d2565dc2ce2d75b3818de2b28fc5b5bf72d812330742",
+      "size_bytes": 3660613
+    },
+    "split_manifest_v2.json": {
+      "sha256": "sha256:30bd2cce8b9f4d1aa831e861f013ac43a780622aa5a86ebe1e406e5ca36a1ded",
+      "size_bytes": 16194
+    },
+    "feature_scalers_v2.json": {
+      "sha256": "sha256:12df473abd5ed4b3d09d04f69d6444d60fb65e0a4512801f475fe1a76157cc80",
+      "size_bytes": 2064
+    }
+  },
+  "inputs": {
+    "salvaged_180": "/nfs01/projects/52702889/s120252227371/my-project/railway_dispatch/knowledge/portfolio/benchmark_results_exp2_v9_salvaged.json",
+    "old_benchmark_540": "/nfs01/projects/52702889/s120252227371/my-project/railway_dispatch/knowledge/portfolio/benchmark_results.json"
+  },
+  "counts": {
+    "scenarios": 540,
+    "base_conditions": 180,
+    "solver_profiles": 4320,
+    "families": {
+      "tsl": 180,
+      "sf": 180,
+      "sb": 180
+    }
+  },
+  "old_files_preserved": true,
+  "production_query_switched": false
+}

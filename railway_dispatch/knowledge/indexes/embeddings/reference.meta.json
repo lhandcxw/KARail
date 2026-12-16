@@ -1,0 +1,302 @@
+[
+  {
+    "id": "ref_station_knowledge_8",
+    "title": "- 特点: 京广高铁起点站，华北地区重要枢纽",
+    "text": "- 特点: 京广高铁起点站，华北地区重要枢纽",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_12",
+    "title": "- 到发线数量: 0（线路所，无旅客乘降站台）",
+    "text": "- 到发线数量: 0（线路所，无旅客乘降站台）",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_14",
+    "title": "- 特点: 北京铁路局管界分界点；不办理客运业务，仅作为运行图中的区间分界点",
+    "text": "- 特点: 北京铁路局管界分界点；不办理客运业务，仅作为运行图中的区间分界点",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_67",
+    "title": "- 重要: GYX-XTD区间冬季冰雪多发",
+    "text": "- 重要: GYX-XTD区间冬季冰雪多发",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_92",
+    "title": "- XSD-BDD（徐水东-保定东）：夏季暴雨高发区，易触发临时限速",
+    "text": "- XSD-BDD（徐水东-保定东）：夏季暴雨高发区，易触发临时限速",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_95",
+    "title": "- BDD-DZD（保定东-定州东）：平原开阔地带，冬季大风多发",
+    "text": "- BDD-DZD（保定东-定州东）：平原开阔地带，冬季大风多发",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_98",
+    "title": "- GYX-XTD（高邑西-邢台东）：华北平原，冬季冰雪高发区",
+    "text": "- GYX-XTD（高邑西-邢台东）：华北平原，冬季冰雪高发区",
+    "keywords": []
+  },
+  {
+    "id": "ref_station_knowledge_112",
+    "title": "- 杜家坎线路所 (DJK): 0股（线路所，不办理客运）",
+    "text": "- 杜家坎线路所 (DJK): 0股（线路所，不办理客运）",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_0",
+    "title": "# 京广高铁时刻表知识库（v2.4 修正版）",
+    "text": "# 京广高铁时刻表知识库（v2.4 修正版）",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_2",
+    "title": "> **数据来源**: 京广高铁北京西→安阳东段实际运营数据",
+    "text": "> **数据来源**: 京广高铁北京西→安阳东段实际运营数据",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_3",
+    "title": "> **v2.4修正**: 修正传播系数方向（衰减→放大）、列车密度值、速度范围",
+    "text": "> **v2.4修正**: 修正传播系数方向（衰减→放大）、列车密度值、速度范围",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_9",
+    "title": "- 总列车数: 147列 G字头高速动车组",
+    "text": "- 总列车数: 147列 G字头高速动车组",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_10",
+    "title": "- 运行区间: 北京西(BJX) → 安阳东(AYD)，共13站",
+    "text": "- 运行区间: 北京西(BJX) → 安阳东(AYD)，共13站",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_13",
+    "title": "- 运营速度: 300km/h (CTCS-3)",
+    "text": "- 运营速度: 300km/h (CTCS-3)",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_18",
+    "title": "|------|:------:|------|",
+    "text": "|------|:------:|------|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_19",
+    "title": "| 早高峰 07:00-09:00 | 3-5min | 密度最高 |",
+    "text": "| 早高峰 07:00-09:00 | 3-5min | 密度最高 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_20",
+    "title": "| 平峰 10:00-16:00 | 5-10min | 正常运营 |",
+    "text": "| 平峰 10:00-16:00 | 5-10min | 正常运营 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_21",
+    "title": "| 晚高峰 17:00-19:00 | 4-6min | 次高峰 |",
+    "text": "| 晚高峰 17:00-19:00 | 4-6min | 次高峰 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_22",
+    "title": "| 夜间 20:00-24:00 | 10-30min | 密度渐降 |",
+    "text": "| 夜间 20:00-24:00 | 10-30min | 密度渐降 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_26",
+    "title": "| 类型 | 标准停站 | 最小停站 | 备注 |",
+    "text": "| 类型 | 标准停站 | 最小停站 | 备注 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_27",
+    "title": "|------|:------:|:------:|------|",
+    "text": "|------|:------:|:------:|------|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_28",
+    "title": "| 始发站(BJX) | 180s | 120s | 含折返作业 |",
+    "text": "| 始发站(BJX) | 180s | 120s | 含折返作业 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_29",
+    "title": "| 中间站（通过） | 0s | 0s | 不停站 |",
+    "text": "| 中间站（通过） | 0s | 0s | 不停站 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_30",
+    "title": "| 中间站（停站） | 120s | 90s | G字头标准 |",
+    "text": "| 中间站（停站） | 120s | 90s | G字头标准 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_31",
+    "title": "| 枢纽站(SJP) | 180s | 120s | 客流大 |",
+    "text": "| 枢纽站(SJP) | 180s | 120s | 客流大 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_35",
+    "title": "| 区间类型 | 典型时分 | 正常速度 |",
+    "text": "| 区间类型 | 典型时分 | 正常速度 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_36",
+    "title": "|---------|:------:|:------:|",
+    "text": "|---------|:------:|:------:|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_37",
+    "title": "| 短区间 (20-30km) | 5-7min | 300km/h |",
+    "text": "| 短区间 (20-30km) | 5-7min | 300km/h |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_38",
+    "title": "| 中区间 (30-40km) | 7-10min | 300km/h |",
+    "text": "| 中区间 (30-40km) | 7-10min | 300km/h |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_39",
+    "title": "| 长区间 (>40km) | 10-15min | 300km/h |",
+    "text": "| 长区间 (>40km) | 10-15min | 300km/h |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_43",
+    "title": "- 限速120km/h: 时分增加150%",
+    "text": "- 限速120km/h: 时分增加150%",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_49",
+    "title": "|---------|:----:|------|",
+    "text": "|---------|:----:|------|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_50",
+    "title": "| SJP延误1min→下游5站累积 | 3-5min | 枢纽传播放大 |",
+    "text": "| SJP延误1min→下游5站累积 | 3-5min | 枢纽传播放大 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_51",
+    "title": "| BDD延误1min→下游4站累积 | 2-4min | 咽喉站效应 |",
+    "text": "| BDD延误1min→下游4站累积 | 2-4min | 咽喉站效应 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_52",
+    "title": "| BJX晚发5min→全线累积 | 8-15min | 始发晚点全线影响 |",
+    "text": "| BJX晚发5min→全线累积 | 8-15min | 始发晚点全线影响 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_55",
+    "title": "|------|:----------:|",
+    "text": "|------|:----------:|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_56",
+    "title": "| 早高峰 (07:00-09:00) | 1.8× |",
+    "text": "| 早高峰 (07:00-09:00) | 1.8× |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_57",
+    "title": "| 平峰 (10:00-16:00) | 1.2× |",
+    "text": "| 平峰 (10:00-16:00) | 1.2× |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_58",
+    "title": "| 晚高峰 (17:00-19:00) | 1.6× |",
+    "text": "| 晚高峰 (17:00-19:00) | 1.6× |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_59",
+    "title": "| 夜间 (20:00-24:00) | 1.0× |",
+    "text": "| 夜间 (20:00-24:00) | 1.0× |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_61",
+    "title": "> **关键**: 延误在铁路网络中**放大**传播（非衰减）。晚点列车占用后续列车的计划股道/区间资源，形成连锁反应。",
+    "text": "> **关键**: 延误在铁路网络中**放大**传播（非衰减）。晚点列车占用后续列车的计划股道/区间资源，形成连锁反应。",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_65",
+    "title": "| 冗余类型 | 最大压缩率 | 副作用 |",
+    "text": "| 冗余类型 | 最大压缩率 | 副作用 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_66",
+    "title": "|---------|:--------:|--------|",
+    "text": "|---------|:--------:|--------|",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_67",
+    "title": "| 停站时分 | 20% | 乘降时间不足风险 |",
+    "text": "| 停站时分 | 20% | 乘降时间不足风险 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_68",
+    "title": "| 区间运行时分 | 15% | 能耗增加 |",
+    "text": "| 区间运行时分 | 15% | 能耗增加 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_69",
+    "title": "| 追踪间隔 | 12% (弹性模式) | 安全裕量降低 |",
+    "text": "| 追踪间隔 | 12% (弹性模式) | 安全裕量降低 |",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_73",
+    "title": "- **≤3列车延误**: 仅影响局部，冗余充足 → FCFS或轻量优化即可",
+    "text": "- **≤3列车延误**: 仅影响局部，冗余充足 → FCFS或轻量优化即可",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_74",
+    "title": "- **4-10列车延误**: 传播至下游3-5站 → 需Hierarchical+ILS深度优化",
+    "text": "- **4-10列车延误**: 传播至下游3-5站 → 需Hierarchical+ILS深度优化",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_75",
+    "title": "- **>10列车延误**: 全线受影响 → 大规模重排，全求解器组合",
+    "text": "- **>10列车延误**: 全线受影响 → 大规模重排，全求解器组合",
+    "keywords": []
+  },
+  {
+    "id": "ref_timetable_knowledge_76",
+    "title": "- **临近天窗(22:00后)**: 冗余几乎耗尽 → 保守处置，避免跨天窗延误",
+    "text": "- **临近天窗(22:00后)**: 冗余几乎耗尽 → 保守处置，避免跨天窗延误",
+    "keywords": []
+  }
+]

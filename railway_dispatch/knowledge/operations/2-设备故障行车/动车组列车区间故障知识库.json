@@ -1,0 +1,65 @@
+{
+  "scene_id": "EMU_INTERVAL_FAILURE",
+  "scene_name": "动车组列车在区间故障",
+  "category": "设备故障",
+  "basis": [
+    "《铁路技术管理规程》（高速铁路部分）第407条。"
+  ],
+  "keywords": {
+    "primary": ["动车组故障", "区间故障", "动车组停车"],
+    "secondary": ["热备动车组", "制动力切除", "人工控制接发车"]
+  },
+  "key_notes": [
+    "动车组制动力部分切除，严格执行《高铁技规》286条规定，人工控制接发车时机。",
+    "准许救援时，按规定发布救援调度命令。"
+  ],
+  "operations": [
+    {
+      "step_id": 1,
+      "phase": "对有关列车的处理",
+      "priority": "critical",
+      "time_limit": "立即",
+      "condition_logic": {
+        "if": "动车组故障",
+        "then": { "operation": "扣停列车" }
+      },
+      "actions": [
+        "接到动车组故障停车的报告时，立即通知已进入关系区间的后续列车停车。",
+        "按照列车调度员指示，通知相关列车停车。"
+      ]
+    },
+    {
+      "step_id": 2,
+      "phase": "未开放出站信号进入的列车",
+      "priority": "high",
+      "time_limit": "及时",
+      "condition_logic": {
+        "if": "出站信号未开放",
+        "then": { "operation": "人工触发进路" }
+      },
+      "actions": [
+        "布置助调设置进入关系区间首列列车的发车进路为人工触发。",
+        "按照列调指示，设置进入关系区间首列列车的发车进路为人工触发。"
+      ]
+    },
+    {
+      "step_id": 3,
+      "phase": "调整后续列车运行计划",
+      "priority": "high",
+      "time_limit": "及时",
+      "actions": [
+        "及时调整列车运行计划，做好后方车站列车停放安排。",
+        "通报相邻调度台。"
+      ]
+    },
+    {
+      "step_id": 4,
+      "phase": "故障列车到达前方站后",
+      "priority": "medium",
+      "time_limit": "及时",
+      "actions": [
+        "故障列车到达前方站后，进行故障处理或更换热备动车组。"
+      ]
+    }
+  ]
+}

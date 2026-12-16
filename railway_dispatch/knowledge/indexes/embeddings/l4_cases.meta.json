@@ -1,0 +1,178 @@
+[
+  {
+    "id": "case_schema",
+    "title": "案例数据结构 (case_schema.json)",
+    "text": "{\"schema_version\": \"1.0\", \"schema_name\": \"L4 dispatch case schema\", \"description\": \"Schema for railway dispatch experience cases. Only cases that pass PolicyEngine ACCEPT and safety thresholds are admitted.\", \"required_fields\": [\"case_id\", \"timestamp\", \"scenario_fingerprint\", \"decision_trace\", \"outcome\", \"safety_certification\", \"utility_score\", \"status\"], \"field_definitions\": {\"case_id\": {\"type\": \"string\", \"format\": \"CASE-YYYYMMDD-NNN-G\", \"description\": \"Unique case identifier with date, sequence, grade\"}, \"timestamp\": {\"type\": \"string\", \"format\": \"iso8601\", \"description\": \"When this case was created\"}, \"version\": {\"type\": \"string\", \"default\": \"1.0\", \"description\": \"Schema version of this case record\"}, \"scenario_fingerprint\": {\"type\": \"object\", \"fields\": {\"scene_category\": \"string (临时限速/突发故障/区间封锁)\", \"fault_type\": \"string (暴雨/大风/冰雪/接触网/信号/...)\", \"location_code\": \"string (XSD, BDD, XSD-BDD, ...)\", \"location_name\": \"string\", \"affected_section\": \"string\", \"expected_duration_minutes\": \"number\", \"affected_train_count\": \"number\", \"time_of_day\": \"string (morning/noon/afternoon/evening/night)\", \"is_peak\": \"boolean\", \"severity\": \"string (minor/medium/major/critical)\"}}, \"context_snapshot\": {\"type\": \"object\", \"fields\": {\"network_snapshot_summary\": \"object\", \"accident_card_hash\": \"string (sha256 for integrity)\"}}, \"decision_trace\": {\"type\": \"object\", \"fields\": {\"selected_solver\": \"string (mip/fcfs/hierarchical/max-delay-first/noop)\", \"optimization_objective\": \"string (min_total_delay/min_max_delay/min_avg_delay/real_time/min_propagation)\", \"solver_time_limit\": \"number or null\", \"solver_optimality_gap\": \"number or null\", \"planning_intent\": \"string\", \"skill_name\": \"string\", \"l2_reasoning\": \"string (why this solver was chosen)\"}}, \"outcome\": {\"type\": \"object\", \"fields\": {\"metrics\": {\"total_delay_minutes\": \"number\", \"max_delay_minutes\": \"number\", \"avg_delay_minutes\": \"number\", \"affected_trains_count\": \"number\", \"solving_time_seconds\": \"number\", \"on_time_rate\": \"number (0-1)\", \"pro",
+    "keywords": []
+  },
+  {
+    "id": "CASE-20260512-001-B",
+    "title": "案例 CASE-20260512-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260512-001-B\", \"timestamp\": \"2026-05-12T17:14:58.024239\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"unknown\", \"utility_score\": 0.676, \"evaluation_grade\": \"B\", \"access_count\": 1, \"last_accessed\": \"2026-06-02T16:36:50.943600\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260515-001-B",
+    "title": "案例 CASE-20260515-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260515-001-B\", \"timestamp\": \"2026-05-15T15:01:50.148260\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"unknown\", \"utility_score\": 0.609, \"evaluation_grade\": \"B\", \"access_count\": 1, \"last_accessed\": \"2026-06-03T09:56:06.665501\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260519-001-B",
+    "title": "案例 CASE-20260519-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260519-001-B\", \"timestamp\": \"2026-05-19T19:46:32.641329\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"unknown\", \"utility_score\": 0.647, \"evaluation_grade\": \"B\", \"access_count\": 2, \"last_accessed\": \"2026-06-02T19:10:19.603236\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260521-001-B",
+    "title": "案例 CASE-20260521-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260521-001-B\", \"timestamp\": \"2026-05-21T21:24:26.019424\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"unknown\", \"utility_score\": 0.658, \"evaluation_grade\": \"B\", \"access_count\": 1, \"last_accessed\": \"2026-05-26T20:31:52.234765\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260522-001-A",
+    "title": "案例 CASE-20260522-001-A:  ",
+    "text": "{\"case_id\": \"CASE-20260522-001-A\", \"timestamp\": \"2026-05-22T20:09:53.675001\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"fcfs\", \"utility_score\": 1.0, \"evaluation_grade\": \"A\", \"access_count\": 4, \"last_accessed\": \"2026-06-02T19:53:15.766211\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260523-001-A",
+    "title": "案例 CASE-20260523-001-A:  ",
+    "text": "{\"case_id\": \"CASE-20260523-001-A\", \"timestamp\": \"2026-05-23T16:01:47.649664\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"fcfs\", \"utility_score\": 0.852, \"evaluation_grade\": \"A\", \"access_count\": 1, \"last_accessed\": \"2026-05-25T09:43:14.602196\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260525-001-B",
+    "title": "案例 CASE-20260525-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260525-001-B\", \"timestamp\": \"2026-05-25T09:50:19.265728\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"hierarchical\", \"utility_score\": 0.646, \"evaluation_grade\": \"B\", \"access_count\": 2, \"last_accessed\": \"2026-06-03T11:00:46.912812\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260602-001-A",
+    "title": "案例 CASE-20260602-001-A:  ",
+    "text": "{\"case_id\": \"CASE-20260602-001-A\", \"timestamp\": \"2026-06-02T19:13:09.926033\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 1.0, \"evaluation_grade\": \"A\", \"access_count\": 2, \"last_accessed\": \"2026-06-03T11:00:46.910812\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260603-001-B",
+    "title": "案例 CASE-20260603-001-B:  ",
+    "text": "{\"case_id\": \"CASE-20260603-001-B\", \"timestamp\": \"2026-06-03T09:59:23.553628\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.809, \"evaluation_grade\": \"B\", \"access_count\": 0, \"last_accessed\": null}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260603-002-B",
+    "title": "案例 CASE-20260603-002-B:  ",
+    "text": "{\"case_id\": \"CASE-20260603-002-B\", \"timestamp\": \"2026-06-03T20:37:11.769830\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.701, \"evaluation_grade\": \"B\", \"access_count\": 26, \"last_accessed\": \"2026-06-08T20:59:04.634432\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-001-A",
+    "title": "案例 CASE-20260604-001-A:  ",
+    "text": "{\"case_id\": \"CASE-20260604-001-A\", \"timestamp\": \"2026-06-04T08:12:11.101642\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.849, \"evaluation_grade\": \"A\", \"access_count\": 1, \"last_accessed\": \"2026-06-04T08:24:16.995672\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-002-B",
+    "title": "案例 CASE-20260604-002-B:  ",
+    "text": "{\"case_id\": \"CASE-20260604-002-B\", \"timestamp\": \"2026-06-04T08:25:20.973783\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.838, \"evaluation_grade\": \"B\", \"access_count\": 37, \"last_accessed\": \"2026-06-08T20:59:04.996942\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-003-A",
+    "title": "案例 CASE-20260604-003-A:  ",
+    "text": "{\"case_id\": \"CASE-20260604-003-A\", \"timestamp\": \"2026-06-04T08:35:16.656337\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.867, \"evaluation_grade\": \"A\", \"access_count\": 3, \"last_accessed\": \"2026-06-04T09:03:35.815674\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-004-A",
+    "title": "案例 CASE-20260604-004-A:  ",
+    "text": "{\"case_id\": \"CASE-20260604-004-A\", \"timestamp\": \"2026-06-04T09:04:47.455285\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.858, \"evaluation_grade\": \"A\", \"access_count\": 1, \"last_accessed\": \"2026-06-04T09:10:50.629954\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-005-A",
+    "title": "案例 CASE-20260604-005-A:  ",
+    "text": "{\"case_id\": \"CASE-20260604-005-A\", \"timestamp\": \"2026-06-04T09:12:00.854819\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.867, \"evaluation_grade\": \"A\", \"access_count\": 1, \"last_accessed\": \"2026-06-04T09:17:34.773062\", \"status\": \"deleted\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260604-006-A",
+    "title": "案例 CASE-20260604-006-A:  ",
+    "text": "{\"case_id\": \"CASE-20260604-006-A\", \"timestamp\": \"2026-06-04T09:18:50.424128\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"mip\", \"utility_score\": 0.867, \"evaluation_grade\": \"A\", \"access_count\": 15, \"last_accessed\": \"2026-06-08T20:59:04.622355\"}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  },
+  {
+    "id": "CASE-20260622-001-A",
+    "title": "案例 CASE-20260622-001-A:  ",
+    "text": "{\"case_id\": \"CASE-20260622-001-A\", \"timestamp\": \"2026-06-22T02:12:46.689287\", \"scene_category\": \"临时限速\", \"fault_type\": \"大风\", \"location_code\": \"SJP\", \"selected_solver\": \"unknown\", \"utility_score\": 0.663, \"evaluation_grade\": \"A\", \"access_count\": 0, \"last_accessed\": null}",
+    "keywords": [
+      "",
+      "",
+      ""
+    ]
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "scene_id": "LINE_STATION_PASSING_SIGNAL_FAILURE",
+  "scene_name": "线路所通过信号机故障",
+  "category": "设备故障",
+  "basis": [
+    "《铁路技术管理规程》（高速铁路部分）第372条。"
+  ],
+  "keywords": {
+    "primary": ["线路所通过信号机故障", "信号机故障"],
+    "secondary": ["引导信号", "调度命令", "第一闭塞分区"]
+  },
+  "key_notes": [
+    "线路所通过信号机引导信号能够开放时，在确认第一闭塞分区空闲(CTCS-3级及信号机常态为灭灯的CTCS-2级区段为区间占用空闲)后，按引导信号办理行车。"
+  ],
+  "operations": [
+    {
+      "step_id": 1,
+      "phase": "通知有关列车停车",
+      "priority": "critical",
+      "time_limit": "立即",
+      "actions": [
+        "立即通知有关列车停车。",
+        "根据列调指示，通知有关列车停车，关闭有关信号。"
+      ]
+    },
+    {
+      "step_id": 2,
+      "phase": "线路所通过信号机引导信号不能开放时，发布调度命令准许越过该信号机",
+      "priority": "critical",
+      "time_limit": "及时",
+      "condition_logic": {
+        "if": "引导信号能开放",
+        "then": { "operation": "按引导信号办理" },
+        "elseif": [
+          { "condition": "引导信号不能开放", "action": { "operation": "发布调度命令越信号机" } }
+        ]
+      },
+      "actions": [
+        "引导信号能够开放时，在确认第一闭塞分区空闲(CTCS-3级及信号机常态为灭灯的CTCS-2级区段为区间占用空闲)后，按引导信号办理行车。",
+        "引导信号不能开放时，发布调度命令准许越过该信号机。"
+      ]
+    },
+    {
+      "step_id": 3,
+      "phase": "调整后续列车运行计划",
+      "priority": "medium",
+      "time_limit": "及时",
+      "actions": [
+        "及时调整后续列车运行计划。",
+        "通报相邻调度台。"
+      ]
+    }
+  ]
+}

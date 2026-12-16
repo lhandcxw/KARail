@@ -1,0 +1,154 @@
+{
+  "meta": {
+    "version": "1.0",
+    "line": "京广高铁北京西→安阳东段",
+    "total_stations": 13,
+    "total_sections": 12,
+    "description": "线路拓扑结构，用于区间相邻性验证和位置消歧"
+  },
+  "station_sequence": [
+    "BJX",
+    "DJK",
+    "ZBD",
+    "GBD",
+    "XSD",
+    "BDD",
+    "DZD",
+    "ZDJ",
+    "SJP",
+    "GYX",
+    "XTD",
+    "HDD",
+    "AYD"
+  ],
+  "adjacent_pairs": [
+    [
+      "BJX",
+      "DJK"
+    ],
+    [
+      "DJK",
+      "ZBD"
+    ],
+    [
+      "ZBD",
+      "GBD"
+    ],
+    [
+      "GBD",
+      "XSD"
+    ],
+    [
+      "XSD",
+      "BDD"
+    ],
+    [
+      "BDD",
+      "DZD"
+    ],
+    [
+      "DZD",
+      "ZDJ"
+    ],
+    [
+      "ZDJ",
+      "SJP"
+    ],
+    [
+      "SJP",
+      "GYX"
+    ],
+    [
+      "GYX",
+      "XTD"
+    ],
+    [
+      "XTD",
+      "HDD"
+    ],
+    [
+      "HDD",
+      "AYD"
+    ]
+  ],
+  "sections": [
+    "BJX-DJK",
+    "DJK-ZBD",
+    "ZBD-GBD",
+    "GBD-XSD",
+    "XSD-BDD",
+    "BDD-DZD",
+    "DZD-ZDJ",
+    "ZDJ-SJP",
+    "SJP-GYX",
+    "GYX-XTD",
+    "XTD-HDD",
+    "HDD-AYD"
+  ],
+  "section_names": {
+    "BJX-DJK": "北京西—杜家坎线路所",
+    "DJK-ZBD": "杜家坎线路所—涿州东",
+    "ZBD-GBD": "涿州东—高碑店东",
+    "GBD-XSD": "高碑店东—徐水东",
+    "XSD-BDD": "徐水东—保定东",
+    "BDD-DZD": "保定东—定州东",
+    "DZD-ZDJ": "定州东—正定机场",
+    "ZDJ-SJP": "正定机场—石家庄",
+    "SJP-GYX": "石家庄—高邑西",
+    "GYX-XTD": "高邑西—邢台东",
+    "XTD-HDD": "邢台东—邯郸东",
+    "HDD-AYD": "邯郸东—安阳东"
+  },
+  "adjacency": {
+    "BJX": [
+      "DJK"
+    ],
+    "DJK": [
+      "BJX",
+      "ZBD"
+    ],
+    "ZBD": [
+      "DJK",
+      "GBD"
+    ],
+    "GBD": [
+      "ZBD",
+      "XSD"
+    ],
+    "XSD": [
+      "GBD",
+      "BDD"
+    ],
+    "BDD": [
+      "XSD",
+      "DZD"
+    ],
+    "DZD": [
+      "BDD",
+      "ZDJ"
+    ],
+    "ZDJ": [
+      "DZD",
+      "SJP"
+    ],
+    "SJP": [
+      "ZDJ",
+      "GYX"
+    ],
+    "GYX": [
+      "SJP",
+      "XTD"
+    ],
+    "XTD": [
+      "GYX",
+      "HDD"
+    ],
+    "HDD": [
+      "XTD",
+      "AYD"
+    ],
+    "AYD": [
+      "HDD"
+    ]
+  }
+}
